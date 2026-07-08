@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0057B8"/>
+      <stop offset="100%" style="stop-color:#003580"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="10" width="40" height="40" rx="8" fill="#002147"/>
+  <path d="M32 30L16 24l12 6-12 6z" fill="#0057B8"/>
+  <text x="48" y="38" font-size="22" font-family="Georgia,serif" font-weight="700" fill="#002147">Fly<tspan fill="#0057B8">Safe</tspan></text>
+</svg>

@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FlySafe — Agência de viagens em Luanda. Reserve voos, hotéis e pacotes turísticos com segurança e conforto.">
+  <title>FlySafe — A Sua Agência de Viagens em Angola</title>
+  <link rel="canonical" href="https://www.flysafe.co.ao/">
+  <link rel="icon" type="image/png" sizes="32x32" href="imagens/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="imagens/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="imagens/favicon-180.png">
+
+  <!-- Open Graph / Redes Sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FlySafe — A Sua Agência de Viagens em Angola">
+  <meta property="og:description" content="Reserve voos, hotéis e pacotes turísticos com segurança e conforto. A sua agência de confiança em Luanda.">
+  <meta property="og:url" content="https://www.flysafe.co.ao/">
+  <meta property="og:locale" content="pt_AO">
+  <meta property="og:image" content="https://www.flysafe.co.ao/imagens/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/dark-mode.js"></script>
+  <style>
+    /* ── HERO ── */
+    .hero {
+      min-height: 74vh;
+      background: linear-gradient(160deg, var(--navy) 0%, #003580 60%, #004aad 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 70px 0 40px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("imagens/padrao-fundo.svg");
+    }
+
+    .hero-aviao {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 220px;
+      opacity: 0.07;
+      animation: flutuar 6s ease-in-out infinite;
+    }
+
+    @keyframes flutuar {
+      0%, 100% { transform: translateY(-50%) rotate(-10deg); }
+      50% { transform: translateY(-55%) rotate(-8deg); }
+    }
+
+    .hero-row {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 430px);
+      gap: 42px;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 560px;
+      margin: 0;
+      text-align: left;
+    }
+
+    .hero-content .tag { color: var(--gold-lt); background: rgba(0,87,184,0.18); border-color: rgba(0,87,184,0.35); }
+
+    .hero-content h1 {
+      color: var(--white);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+
+    .hero-content h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero-content p {
+      color: rgba(255,255,255,0.78);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-media {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.24);
+      border: 3px solid rgba(255,255,255,0.18);
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(0,33,71,0.16) 100%);
+      pointer-events: none;
+    }
+
+    .hero .btn-outline {
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.7);
+    }
+    .hero .btn-outline:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.9);
+    }
+
+    /* Estatísticas */
+    .hero-stats {
+      margin-top: 60px;
+      display: flex;
+      gap: 48px;
+    }
+    .stat { border-left: 2px solid rgba(255,255,255,0.15); padding-left: 20px; }
+    .stat-num { font-family: var(--fonte-titulo); font-size: 2rem; font-weight: 900; color: var(--gold); }
+    .stat-label { color: rgba(255,255,255,0.6); font-size: 0.85rem; margin-top: 2px; }
+
+    /* ── PESQUISA ── */
+    .pesquisa-wrap {
+      background: var(--bg-superficie);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 36px;
+      margin-top: -60px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .pesquisa-wrap h2 { margin-bottom: 24px; font-size: 1.2rem; }
+
+    .pesquisa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 16px;
+      align-items: end;
+    }
+
+    /* ── SERVIÇOS ── */
+    .servicos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .servico-card {
+      background: var(--bg-superficie);
+      border-radius: var(--radius);
+      padding: 36px 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--gray-lt);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .servico-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: var(--transition);
+    }
+
+    .servico-card:hover::before { transform: scaleX(1); }
+    .servico-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+
+    .servico-icon {
+      font-size: 2.4rem;
+      margin-bottom: 18px;
+    }
+
+    .servico-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+    .servico-card p { font-size: 0.94rem; }
+
+    .link-servico {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-top: 18px;
+      transition: var(--transition);
+    }
+    .link-servico:hover { color: var(--gold); gap: 10px; }
+
+    /* ── DESTINOS ── */
+
+    .destinos-cabecalho {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .destinos-cabecalho .regra,
+    .destinos-cabecalho .regra.direita {
+      display: none;
+    }
+
+    .destinos-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(0,87,184,0.1);
+      color: var(--navy);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      border: 1px solid rgba(0,87,184,0.2);
+    }
+
+    .destinos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .destino-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+    }
+
+    .destino-bg {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      transition: transform 0.5s ease;
+    }
+
+    .destino-card:hover .destino-bg { transform: scale(1.06); }
+
+    .destino-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 50%);
+    }
+
+    .destino-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 22px;
+    }
+
+    .destino-info h3 { color: var(--white); font-size: 1.1rem; }
+    .destino-info span { color: var(--gold); font-size: 0.85rem; font-weight: 600; }
+
+    .ofertas-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 36px;
+    }
+
+    .oferta-card {
+      background: var(--bg-superficie);
+      border-radius: var(--radius);
+      padding: 30px;
+      border: 1px solid var(--gray-lt);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .oferta-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .oferta-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(0,87,184,0.12);
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .oferta-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+    .oferta-card p { color: var(--texto-secundario); line-height: 1.6; }
+    .oferta-preco {
+      font-family: var(--fonte-titulo);
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-top: 8px;
+    }
+
+    .oferta-card .lista-check { margin-top: 0; gap: 12px; }
+    .oferta-card .lista-check li { color: var(--texto-principal); font-size: 0.95rem; }
+
+    .oferta-rodape {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .oferta-rodape .link-servico { margin-top: 0; }
+
+    .marketing-intro { text-align: center; max-width: 720px; margin: 0 auto; }
+    .marketing-carousel {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .marketing-card {
+      background: var(--bg-superficie);
+      border-radius: var(--radius);
+      padding: 28px;
+      border: 1px solid var(--gray-lt);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 320px;
+    }
+    .marketing-card::before {
+      content: '';
+      position: absolute;
+      top: -22px;
+      right: -20px;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(0,87,184,0.16), transparent 62%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .marketing-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .marketing-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .marketing-card h3 { margin: 0; font-size: 1.2rem; }
+    .marketing-card p { color: var(--texto-secundario); line-height: 1.7; font-size: 0.95rem; }
+    .marketing-list { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+    .marketing-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: var(--texto-principal);
+      font-size: 0.95rem;
+    }
+    .marketing-list li::before {
+      content: '•';
+      color: var(--blue);
+      margin-top: 2px;
+    }
+
+    @media (max-width: 1000px) {
+      .ofertas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .marketing-carousel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 840px) {
+      .destinos-grid { grid-template-columns: repeat(2, 1fr); }
+      .marketing-carousel { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .ofertas-grid { grid-template-columns: 1fr; }
+      .oferta-rodape { justify-content: flex-start; }
+    }
+
+    /* ── PORQUÊ NÓS ── */
+    .porque-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .porque-visual {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      border-radius: 20px;
+      padding: 60px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .porque-visual::before {
+      content: '✈';
+      position: absolute;
+      font-size: 180px;
+      opacity: 0.06;
+      color: var(--white);
+      top: -20px;
+      right: -20px;
+    }
+
+    .porque-visual .big-num {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(3rem, 12vw, 5rem);
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .porque-visual p { color: rgba(255,255,255,0.75); margin-top: 10px; }
+
+    .razoes { display: flex; flex-direction: column; gap: 24px; }
+
+    .razao {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .razao-icon {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, rgba(0,87,184,0.15), rgba(0,87,184,0.05));
+      border: 1px solid rgba(0,87,184,0.3);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .razao-text h3 { margin-bottom: 4px; font-size: 1rem; }
+    .razao-text p { font-size: 0.9rem; }
+
+    /* ── TESTEMUNHO ── */
+    .testemunho-banner {
+      background: linear-gradient(135deg, var(--navy), #003580);
+      padding: 80px 0;
+    }
+
+    .testemunho-banner blockquote {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+      color: var(--white);
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto;
+      line-height: 1.5;
+      font-style: italic;
+    }
+
+    .testemunho-banner cite {
+      display: block;
+      margin-top: 20px;
+      font-style: normal;
+      font-family: var(--fonte-corpo);
+      color: var(--gold);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    /* ── NEWSLETTER MINI ── */
+    .newsletter-strip {
+      background: var(--gold);
+      padding: 40px 0;
+    }
+
+    .newsletter-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-text h3 { color: var(--navy); font-size: 1.4rem; }
+    .newsletter-text p { color: rgba(0,33,71,0.7); margin-top: 4px; }
+
+    .newsletter-form-mini {
+      display: flex;
+      gap: 10px;
+    }
+
+    .newsletter-form-mini input {
+      padding: 13px 20px;
+      border-radius: 50px;
+      border: none;
+      font-family: var(--fonte-corpo);
+      font-size: 0.95rem;
+      width: 280px;
+      outline: none;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .pesquisa-grid { grid-template-columns: 1fr 1fr; }
+      .pesquisa-grid .form-group:nth-child(3) { grid-column: 1 / -1; }
+      .pesquisa-grid button.btn { grid-column: 1 / -1; }
+      .servicos-grid { grid-template-columns: 1fr; }
+      .destinos-grid { grid-template-columns: 1fr 1fr; }
+      .porque-grid { grid-template-columns: 1fr; }
+      .hero-row { grid-template-columns: 1fr; gap: 32px; }
+      .hero-content { max-width: 620px; margin: 0 auto; text-align: center; }
+      .hero-btns { justify-content: center; }
+      .hero-stats { gap: 24px; }
+      .hero { min-height: auto; padding: 130px 0 70px; }
+      .hero-media { max-width: 520px; margin: 0 auto; }
+    }
+
+    @media (max-width: 600px) {
+      .destinos-grid { grid-template-columns: 1fr; }
+      .pesquisa-grid { grid-template-columns: 1fr; }
+      .hero { padding: 110px 0 50px; }
+      .hero-stats {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 20px 28px;
+        margin-top: 40px;
+      }
+      .stat { border-left: none; padding-left: 0; border-top: 2px solid rgba(255,255,255,0.15); padding-top: 12px; flex: 1 1 auto; min-width: 90px; }
+      .hero-btns .btn { width: 100%; justify-content: center; }
+      .porque-visual { padding: 40px 24px; }
+      .newsletter-inner { flex-direction: column; text-align: center; }
+      .newsletter-form-mini { flex-direction: column; }
+      .newsletter-form-mini input { width: 100%; }
+      .destinos-cabecalho .regra { max-width: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark"><img src="imagens/aviao.svg" alt="FlySafe" style="width:1em;height:1em;vertical-align:middle;filter:brightness(0) invert(1);"></div>
+        <span class="logo-text">Fly<span>Safe</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="ativo">Início</a>
+        <a href="paginas/sobre.html">Sobre Nós</a>
+        <a href="paginas/servicos.html">Serviços</a>
+        <a href="paginas/galeria.html">Galeria</a>
+        <a href="paginas/blog.html">Blog</a>
+        <a href="paginas/faq.html">FAQ</a>
+        <a href="paginas/contactos.html" class="nav-cta">Contactar</a>
+      </div>
+      <button class="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="menu-overlay"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-aviao"><img src="imagens/aviao.svg" alt="" style="width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1);opacity:0.15;"></div>
+    <div class="container">
+      <div class="hero-row">
+        <div class="hero-content">
+          <span class="tag">✈ Agência N.º 1 em Luanda</span>
+          <h1>Voe com <em>Confiança</em><br>para Qualquer Destino</h1>
+          <p>A FlySafe oferece-lhe voos, hotéis e pacotes turísticos com o melhor atendimento personalizado da capital angolana. A sua próxima aventura começa aqui.</p>
+          <div class="hero-btns">
+            <a href="paginas/servicos.html" class="btn btn-primary">Explorar Serviços</a>
+            <a href="paginas/contactos.html" class="btn btn-outline">Falar Connosco</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="stat-num">5K+</div>
+              <div class="stat-label">Viajantes felizes</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">120+</div>
+              <div class="stat-label">Destinos disponíveis</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">8</div>
+              <div class="stat-label">Anos de experiência</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="imagens/lisboa.jpg" alt="Vista panorâmica de Lisboa para inspirar a próxima viagem">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PESQUISA -->
+  <section class="secao-sm">
+    <div class="container">
+      <div class="pesquisa-wrap">
+        <h2>🔍 Pesquisar Voo</h2>
+        <form id="form-pesquisa-voo" novalidate>
+          <div class="pesquisa-grid">
+            <div class="form-group" style="margin:0">
+              <label for="pesquisa-origem">Origem</label>
+              <input type="text" id="pesquisa-origem" name="origem" class="form-control" placeholder="Ex: Luanda (LAD)" required>
+              <span class="erro-campo" data-erro-para="pesquisa-origem"></span>
+            </div>
+            <div class="form-group" style="margin:0">
+              <label for="pesquisa-destino">Destino</label>
+              <input type="text" id="pesquisa-destino" name="destino" class="form-control" placeholder="Ex: Lisboa (LIS)" required>
+              <span class="erro-campo" data-erro-para="pesquisa-destino"></span>
+            </div>
+            <div class="form-group" style="margin:0">
+              <label for="pesquisa-data">Data de Partida</label>
+              <input type="date" id="pesquisa-data" name="data" class="form-control" required>
+              <span class="erro-campo" data-erro-para="pesquisa-data"></span>
+            </div>
+            <button type="submit" class="btn btn-navy" style="height:49px; justify-content:center; border:none; cursor:pointer;">Pesquisar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKETING PREMIUM -->
+  <section class="secao">
+    <div class="container">
+      <div class="marketing-intro">
+        <span class="tag" style="display:block; text-align:center;">Experiências Premium</span>
+        <h2 class="titulo-secao">Viagens com estilo e conforto exclusivo</h2>
+        <div class="linha-ouro"></div>
+        <p class="subtitulo-secao">Descubra pacotes selecionados, promoções de última hora e itinerários exclusivos pensados para viajantes que valorizam atenção ao detalhe.</p>
+      </div>
+      <div class="marketing-carousel" data-carrossel>
+        <article class="marketing-card">
+          <span class="marketing-tag">Oferta VIP</span>
+          <h3>Escape de Luxo</h3>
+          <p>Um roteiro único com estadia em hotéis cinco estrelas, traslados privados e experiências gourmet em cada destino.</p>
+          <ul class="marketing-list">
+            <li>Hospedagem premium</li>
+            <li>Check-in prioritário</li>
+            <li>Roteiro personalizado</li>
+          </ul>
+          <a href="paginas/servicos.html" class="link-servico">Ver oferta →</a>
+        </article>
+        <article class="marketing-card">
+          <span class="marketing-tag">Última hora</span>
+          <h3>Promoções exclusivas</h3>
+          <p>Ofertas especiais para partidas de última hora com descontos de até 30% em destinos selecionados.</p>
+          <ul class="marketing-list">
+            <li>Vagas limitadas</li>
+            <li>Preços mais baixos</li>
+            <li>Reservas rápidas</li>
+          </ul>
+          <a href="paginas/servicos.html" class="link-servico">Aproveitar agora →</a>
+        </article>
+        <article class="marketing-card">
+          <span class="marketing-tag">Experiência</span>
+          <h3>Roteiros personalizados</h3>
+          <p>Roteiros criados para si: gastronomia local, tours privados e detalhes que fazem a diferença.</p>
+          <ul class="marketing-list">
+            <li>Guias experientes</li>
+            <li>Atividades selecionadas</li>
+            <li>Assistência 24/7</li>
+          </ul>
+          <a href="paginas/servicos.html" class="link-servico">Planeie já →</a>
+        </article>
+        <article class="marketing-card">
+          <span class="marketing-tag">Selo FlySafe</span>
+          <h3>Seguro de viagem incluso</h3>
+          <p>Todas as viagens incluem cobertura premium para que viaje com tranquilidade do primeiro ao último dia.</p>
+          <ul class="marketing-list">
+            <li>Assistência médica</li>
+            <li>Cancelamentos cobertos</li>
+            <li>Suporte em viagem</li>
+          </ul>
+          <a href="paginas/servicos.html" class="link-servico">Saber mais →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="secao secao-alt">
+    <div class="container">
+      <span class="tag" style="display:block; text-align:center;">O Que Fazemos</span>
+      <h2 class="titulo-secao">Os Nossos Serviços</h2>
+      <div class="linha-ouro"></div>
+      <p class="subtitulo-secao">Soluções completas de viagem para particulares e empresas, com qualidade e atenção ao detalhe.</p>
+      <div class="servicos-grid">
+        <div class="servico-card">
+          <div class="servico-icon"><img src="imagens/aviao.svg" alt="Voos" style="width:2rem;height:2rem;filter:brightness(0) invert(1);"></div>
+          <h3>Reserva de Voos</h3>
+          <p>Encontre as melhores tarifas para mais de 120 destinos internacionais com emissão imediata de bilhete.</p>
+          <a href="paginas/servicos.html" class="link-servico">Saber mais →</a>
+        </div>
+        <div class="servico-card">
+          <div class="servico-icon"><img src="imagens/hotel.svg" alt="Hotel" style="width:2rem;height:2rem;filter:brightness(0) invert(1);"></div>
+          <h3>Hotéis & Alojamento</h3>
+          <p>Combine o voo com o hotel ideal e beneficie de preços exclusivos nos nossos pacotes turísticos.</p>
+          <a href="paginas/servicos.html" class="link-servico">Saber mais →</a>
+        </div>
+        <div class="servico-card">
+          <div class="servico-icon"><img src="imagens/seguro.svg" alt="Seguro" style="width:2rem;height:2rem;filter:brightness(0) invert(1);"></div>
+          <h3>Seguro de Viagem</h3>
+          <p>Viaje sem preocupações com a nossa cobertura total contra imprevistos, cancelamentos e emergências médicas.</p>
+          <a href="paginas/servicos.html" class="link-servico">Saber mais →</a>
+        </div>
+        <div class="servico-card">
+          <div class="servico-icon"><img src="imagens/mundo.svg" alt="Mundo" style="width:2rem;height:2rem;filter:brightness(0) invert(1);"></div>
+          <h3>Pacotes Turísticos</h3>
+          <p>Roteiros personalizados pela África e pelo mundo com guias experientes e experiências únicas.</p>
+          <a href="paginas/servicos.html" class="link-servico">Saber mais →</a>
+        </div>
+        <div class="servico-card">
+          <div class="servico-icon"><img src="imagens/documento.svg" alt="Documentos" style="width:2rem;height:2rem;filter:brightness(0) invert(1);"></div>
+          <h3>Assessoria de Vistos</h3>
+          <p>Orientação completa no processo de vistos e documentação para qualquer país do mundo.</p>
+          <a href="paginas/servicos.html" class="link-servico">Saber mais →</a>
+        </div>
+        <div class="servico-card">
+          <div class="servico-icon"><img src="imagens/edificio.svg" alt="Corporativo" style="width:2rem;height:2rem;filter:brightness(0) invert(1);"></div>
+          <h3>Viagens Corporativas</h3>
+          <p>Gestão completa de viagens empresariais com relatórios, faturas e suporte prioritário 24/7.</p>
+          <a href="paginas/servicos.html" class="link-servico">Saber mais →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTINOS -->
+  <section class="secao">
+    <div class="container">
+      <div class="destinos-cabecalho">
+        <span class="regra"></span>
+        <span class="destinos-eyebrow">Inspire-se</span>
+        <span class="regra direita"></span>
+      </div>
+      <h2 class="titulo-secao">Destinos Populares</h2>
+      <div class="linha-ouro"></div>
+      <p class="subtitulo-secao">De Luanda para o mundo. Descubra os destinos mais procurados pelos nossos clientes.</p>
+      <div class="destinos-grid" data-carrossel>
+        <div class="destino-card">
+          <div class="destino-bg" style="background:linear-gradient(135deg,#003366,#0057B8)">🇵🇹</div>
+          <div class="destino-overlay"></div>
+          <div class="destino-info">
+            <h3>Lisboa, Portugal</h3>
+            <span>A partir de $650</span>
+          </div>
+        </div>
+        <div class="destino-card">
+          <div class="destino-bg" style="background:linear-gradient(135deg,#003580,#1976D2)">🇧🇷</div>
+          <div class="destino-overlay"></div>
+          <div class="destino-info">
+            <h3>São Paulo, Brasil</h3>
+            <span>A partir de $820</span>
+          </div>
+        </div>
+        <div class="destino-card">
+          <div class="destino-bg" style="background:linear-gradient(135deg,#002147,#0057B8)">🇿🇦</div>
+          <div class="destino-overlay"></div>
+          <div class="destino-info">
+            <h3>Cape Town, África do Sul</h3>
+            <span>A partir de $380</span>
+          </div>
+        </div>
+        <div class="destino-card">
+          <div class="destino-bg" style="background:linear-gradient(135deg,#003580,#0057B8)">🇦🇪</div>
+          <div class="destino-overlay"></div>
+          <div class="destino-info">
+            <h3>Dubai, Emirados</h3>
+            <span>A partir de $910</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTAS EM DESTAQUE -->
+  <section class="secao">
+    <div class="container">
+      <span class="tag" style="display:block; text-align:center;">Ofertas Especiais</span>
+      <h2 class="titulo-secao">Pacotes em Destaque</h2>
+      <div class="linha-ouro"></div>
+      <p class="subtitulo-secao">Selecione uma viagem feita para quem procura conforto, segurança e experiências inesquecíveis.</p>
+      <div class="ofertas-grid">
+        <article class="oferta-card">
+          <span class="oferta-badge">Mais vendido</span>
+          <h3>Safari de Luxo</h3>
+          <p>7 dias em reservas privadas com transporte VIP, guias especializados e alojamento 5 estrelas.</p>
+          <div class="oferta-preco">Desde $1.890</div>
+          <ul class="lista-check">
+            <li>Traslados privados</li>
+            <li>Safari ao nascer do sol</li>
+            <li>Experiência cultural local</li>
+          </ul>
+          <div class="oferta-rodape"><a href="paginas/servicos.html" class="link-servico">Reserve agora →</a></div>
+        </article>
+        <article class="oferta-card">
+          <span class="oferta-badge">Especial</span>
+          <h3>City Break em Lisboa</h3>
+          <p>4 noites com voo, hotel boutique e tour gastronómico pela capital portuguesa.</p>
+          <div class="oferta-preco">Desde $720</div>
+          <ul class="lista-check">
+            <li>Hotel central com pequeno-almoço</li>
+            <li>Transfer aeroporto-hotel</li>
+            <li>Roteiro exclusivo de locais</li>
+          </ul>
+          <div class="oferta-rodape"><a href="paginas/servicos.html" class="link-servico">Saiba mais →</a></div>
+        </article>
+        <article class="oferta-card">
+          <span class="oferta-badge">Conforto</span>
+          <h3>Escapada na Praia</h3>
+          <p>Pacote relaxante para as praias de Benguela com acesso a resorts e atividades aquáticas.</p>
+          <div class="oferta-preco">Desde $980</div>
+          <ul class="lista-check">
+            <li>Alojamento com tudo incluído</li>
+            <li>Atividades de mergulho</li>
+            <li>Traslado e assistência 24/7</li>
+          </ul>
+          <div class="oferta-rodape"><a href="paginas/servicos.html" class="link-servico">Conheça o pacote →</a></div>
+        </article>
+        <article class="oferta-card">
+          <span class="oferta-badge">Exclusivo</span>
+          <h3>Rota Corporativa</h3>
+          <p>Gestão de viagens empresariais com itinerários flexíveis e suporte dedicado para equipas.</p>
+          <div class="oferta-preco">Desde $1.150</div>
+          <ul class="lista-check">
+            <li>Fatura centralizada</li>
+            <li>Estratégia de rotas otimizada</li>
+            <li>Assistência 24 horas</li>
+          </ul>
+          <div class="oferta-rodape"><a href="paginas/servicos.html" class="link-servico">Comece já →</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORQUÊ NÓS -->
+  <section class="secao secao-alt">
+    <div class="container">
+      <div class="porque-grid">
+        <div class="porque-visual">
+          <div class="big-num">98%</div>
+          <p>Taxa de satisfação dos nossos clientes em 2025</p>
+          <div style="margin-top:32px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+            <div style="background:rgba(255,255,255,0.1); border-radius:10px; padding:16px 24px; text-align:center;">
+              <div style="color:var(--gold); font-family: var(--fonte-titulo); font-size:1.6rem; font-weight:900;">5K+</div>
+              <div style="color:rgba(255,255,255,0.7); font-size:0.8rem; margin-top:4px;">Clientes</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.1); border-radius:10px; padding:16px 24px; text-align:center;">
+              <div style="color:var(--gold); font-family: var(--fonte-titulo); font-size:1.6rem; font-weight:900;">120+</div>
+              <div style="color:rgba(255,255,255,0.7); font-size:0.8rem; margin-top:4px;">Destinos</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <span class="tag">Por que nos escolher</span>
+          <h2 style="margin:14px 0 30px;">Experiência que Inspira Confiança</h2>
+          <div class="razoes">
+            <div class="razao">
+              <div class="razao-icon"><img src="imagens/cadeado.svg" alt="Segurança" style="width:2rem;height:2rem;filter:brightness(0) invert(1);"></div>
+              <div class="razao-text">
+                <h3>Pagamentos 100% Seguros</h3>
+                <p>SSL, encriptação de ponta e gateways certificados para todas as transações.</p>
+              </div>
+            </div>
+            <div class="razao">
+              <div class="razao-icon"><img src="imagens/relogio.svg" alt="Tempo" style="width:2rem;height:2rem;filter:brightness(0) invert(1);"></div>
+              <div class="razao-text">
+                <h3>Suporte 24 Horas</h3>
+                <p>A nossa equipa está sempre disponível para ajudar, em qualquer parte do mundo.</p>
+              </div>
+            </div>
+            <div class="razao">
+              <div class="razao-icon"><img src="imagens/preco.svg" alt="Preço" style="width:2rem;height:2rem;filter:brightness(0) invert(1);"></div>
+              <div class="razao-text">
+                <h3>Melhor Preço Garantido</h3>
+                <p>Se encontrar mais barato noutro lugar, igualamos o preço sem questões.</p>
+              </div>
+            </div>
+            <div class="razao">
+              <div class="razao-icon"><img src="imagens/parceria.svg" alt="Parceria" style="width:2rem;height:2rem;filter:brightness(0) invert(1);"></div>
+              <div class="razao-text">
+                <h3>Atendimento Personalizado</h3>
+                <p>Consultores dedicados que conhecem as suas preferências e necessidades.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTEMUNHO DESTAQUE -->
+  <section class="testemunho-banner">
+    <div class="container">
+      <blockquote>
+        "A FlySafe transformou completamente a forma como viajo. O atendimento é excecional e os preços são realmente competitivos. Recomendo a todos os angolanos que querem viajar com segurança."
+        <cite>— Catarina Neto, Luanda · Cliente desde 2022</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-strip">
+    <div class="container newsletter-inner">
+      <div class="newsletter-text">
+        <h3>Receba Ofertas Exclusivas</h3>
+        <p>Junte-se a 5.000+ viajantes e receba promoções em primeira mão.</p>
+      </div>
+      <div class="newsletter-form-mini">
+        <input type="email" placeholder="O seu melhor e-mail...">
+        <a href="paginas/cadastro-email.html" class="btn btn-navy">Subscrever</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-mark"><img src="imagens/aviao.svg" alt="FlySafe" style="width:1em;height:1em;vertical-align:middle;filter:brightness(0) invert(1);"></div>
+            <span class="logo-text">Fly<span>Safe</span></span>
+          </div>
+          <p>A sua agência de confiança em Luanda. Voos, hotéis, seguros e muito mais para a sua próxima grande aventura.</p>
+          <div class="footer-social">
+            <a href="https://facebook.com/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no Facebook"><img src="imagens/facebook.svg" alt="Facebook" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a>
+            <a href="https://instagram.com/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no Instagram"><img src="imagens/instagram.svg" alt="Instagram" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a>
+            <a href="https://linkedin.com/company/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no LinkedIn"><img src="imagens/linkedin.svg" alt="LinkedIn" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a>
+            <a href="mailto:geral@flysafe.ao" class="social-btn" aria-label="Enviar e-mail à FlySafe"><img src="imagens/email.svg" alt="Email" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h2>Empresa</h2>
+          <ul>
+            <li><a href="paginas/sobre.html">Sobre Nós</a></li>
+            <li><a href="paginas/galeria.html">Galeria</a></li>
+            <li><a href="paginas/blog.html">Blog</a></li>
+            <li><a href="paginas/testemunhos.html">Testemunhos</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Serviços</h2>
+          <ul>
+            <li><a href="paginas/servicos.html">Reserva de Voos</a></li>
+            <li><a href="paginas/servicos.html">Pacotes Turísticos</a></li>
+            <li><a href="paginas/servicos.html">Seguro de Viagem</a></li>
+            <li><a href="paginas/faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="paginas/privacidade.html">Privacidade</a></li>
+            <li><a href="paginas/termos.html">Termos de Uso</a></li>
+            <li><a href="paginas/mapa-site.html">Mapa do Site</a></li>
+            <li><a href="paginas/contactos.html">Contactos</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 FlySafe Agência de Viagens — Luanda, Angola.</span>
+        <span>Feito com ✈ em Luanda</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/menu.js"></script>
+  <script src="js/carrossel.js"></script>
+  <script src="js/validacao.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/cookie-consent.js"></script>
+  <script src="js/voltar-topo.js"></script>
+</body>
+</html>

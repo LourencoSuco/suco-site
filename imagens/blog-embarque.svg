@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+  <rect width="600" height="340" fill="#0d47a1"/>
+  <!-- airplane in sky -->
+  <path d="M380 80 L280 110 L220 90 L200 98 L240 115 L210 125 L200 122 L195 126 L220 132 L400 100 C430 93 430 70 380 80Z" fill="white" opacity="0.9"/>
+  <!-- boarding pass card -->
+  <rect x="80" y="100" width="440" height="180" rx="12" fill="white" opacity="0.95"/>
+  <rect x="80" y="100" width="160" height="180" rx="12" fill="#1565C0"/>
+  <!-- departure/arrival -->
+  <text x="160" y="165" font-size="28" text-anchor="middle" fill="white" font-family="monospace" font-weight="bold">LUN</text>
+  <text x="160" y="190" font-size="11" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="sans-serif">LUANDA</text>
+  <text x="380" y="160" font-size="13" fill="#1565C0" font-family="sans-serif" font-weight="600">DESTINO</text>
+  <text x="380" y="195" font-size="28" fill="#002147" font-family="monospace" font-weight="bold" text-anchor="middle">LIS</text>
+  <text x="380" y="220" font-size="11" text-anchor="middle" fill="#666" font-family="sans-serif">LISBOA</text>
+  <!-- arrow -->
+  <line x1="250" y1="185" x2="300" y2="185" stroke="#0057B8" stroke-width="3"/>
+  <polygon points="300,178 315,185 300,192" fill="#0057B8"/>
+  <!-- checklist items -->
+  <circle cx="120" cy="240" r="8" fill="#0057B8"/>
+  <text x="120" y="244" font-size="9" text-anchor="middle" fill="white" font-weight="bold">✓</text>
+  <text x="450" y="244" font-size="12" fill="#333" font-family="sans-serif">Check-in Online</text>
+  <text x="300" y="310" font-size="14" text-anchor="middle" fill="white" font-family="Georgia,serif" font-weight="bold">10 Coisas a Fazer Antes de Embarcar</text>
+</svg>

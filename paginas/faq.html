@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perguntas Frequentes — Reservas, Pagamentos e Vistos | FlySafe</title>
+  <meta name="description" content="Tire as suas dúvidas sobre reservas de voos, pagamentos, alterações, cancelamentos, seguro de viagem e vistos com a FlySafe, em Luanda.">
+  <link rel="canonical" href="https://www.flysafe.co.ao/paginas/faq.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="../imagens/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../imagens/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../imagens/favicon-180.png">
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/dark-mode.js"></script>
+  <style>
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* Sidebar categorias */
+    .faq-sidebar {
+      position: sticky;
+      top: 90px;
+    }
+
+    .faq-nav {
+      background: var(--bg-superficie);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .faq-nav h2 {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .faq-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      color: var(--dark);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+      margin-bottom: 4px;
+    }
+
+    .faq-nav-link:hover,
+    .faq-nav-link.ativo {
+      background: var(--off-white);
+      color: var(--blue);
+    }
+
+    /* Accordion */
+    .faq-secao { margin-bottom: 48px; }
+    .faq-secao-titulo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .faq-secao-titulo .emoji { font-size: 1.6rem; }
+    .faq-secao-titulo h2 { font-size: 1.3rem; margin: 0; }
+
+    .faq-item {
+      background: var(--bg-superficie);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      border: 1px solid var(--gray-lt);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .faq-item:hover { border-color: rgba(0,87,184,0.4); }
+
+    .faq-pergunta {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    .faq-pergunta span {
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.97rem;
+      line-height: 1.4;
+    }
+
+    .faq-icone {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .faq-item.aberto .faq-icone {
+      background: var(--navy);
+      color: var(--white);
+      transform: rotate(45deg);
+    }
+
+    .faq-resposta {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.3s ease;
+    }
+
+    .faq-item.aberto .faq-resposta {
+      max-height: 300px;
+    }
+
+    .faq-resposta-inner {
+      padding: 0 24px 24px;
+      color: var(--gray);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      border-top: 1px solid var(--gray-lt);
+      padding-top: 16px;
+      margin: 0 24px;
+    }
+
+    /* Busca */
+    .busca-faq {
+      background: var(--bg-superficie);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 40px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .busca-faq input {
+      flex: 1;
+      padding: 14px 20px;
+      border: 2px solid var(--gray-lt);
+      border-radius: 50px;
+      font-family: var(--fonte-corpo);
+      font-size: 1rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .busca-faq input:focus { border-color: var(--blue); }
+
+    /* CTA Suporte */
+    .suporte-cta {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      border-radius: var(--radius);
+      padding: 40px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .suporte-cta h3 { color: var(--white); margin-bottom: 10px; }
+    .suporte-cta p { color: rgba(255,255,255,0.7); margin-bottom: 24px; }
+
+    .suporte-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      .faq-layout { grid-template-columns: 1fr; }
+      .faq-sidebar { position: static; }
+      .faq-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+      .faq-nav h2 { display: none; }
+      .busca-faq { flex-direction: column; }
+      .busca-faq input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="logo">
+        <div class="logo-mark"><img src="../imagens/aviao.svg" alt="FlySafe" style="width:1em;height:1em;vertical-align:middle;filter:brightness(0) invert(1);"></div>
+        <span class="logo-text">Fly<span>Safe</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Início</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="blog.html">Blog</a>
+        <a href="faq.html" class="ativo">FAQ</a>
+        <a href="contactos.html" class="nav-cta">Contactar</a>
+      </div>
+      <button class="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="menu-overlay"></div>
+
+  <div class="breadcrumb">
+    <div class="container breadcrumb-inner">
+      <a href="../index.html">Início</a><span>/</span><span>Perguntas Frequentes</span>
+    </div>
+  </div>
+
+  <section class="hero-interno">
+    <div class="container">
+      <span class="tag" style="color:var(--gold-lt); background:rgba(0,87,184,0.15); border-color:rgba(0,87,184,0.3);">Ajuda & Suporte</span>
+      <h1>Perguntas Frequentes</h1>
+      <p>Encontre respostas rápidas às dúvidas mais comuns dos nossos clientes.</p>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container">
+
+      <div class="busca-faq">
+        <input type="text" placeholder="🔍  Pesquise a sua dúvida aqui... ex: 'cancelar reserva'">
+        <a href="contactos.html" class="btn btn-navy">Não encontrou? Contactar</a>
+      </div>
+
+      <div class="faq-layout">
+
+        <!-- Sidebar -->
+        <div class="faq-sidebar">
+          <div class="faq-nav">
+            <h2>Categorias</h2>
+            <a href="#reservas" class="faq-nav-link ativo">Reservas & Voos</a>
+            <a href="#pagamentos" class="faq-nav-link"><img src="../imagens/pagamento.svg" alt="" style="width:1.1rem;height:1.1rem;vertical-align:middle;margin-right:5px;"> Pagamentos</a>
+            <a href="#cancelamentos" class="faq-nav-link"><img src="../imagens/cancelamento.svg" alt="" style="width:1.1rem;height:1.1rem;vertical-align:middle;margin-right:5px;"> Cancelamentos</a>
+            <a href="#documentos" class="faq-nav-link">Documentos</a>
+            <a href="#suporte" class="faq-nav-link"><img src="../imagens/emergencia.svg" alt="" style="width:1.1rem;height:1.1rem;vertical-align:middle;margin-right:5px;"> Suporte</a>
+          </div>
+        </div>
+
+        <!-- Perguntas -->
+        <div>
+
+          <!-- Reservas -->
+          <div class="faq-secao" id="reservas">
+            <div class="faq-secao-titulo">
+              <span class="emoji"><img src="../imagens/aviao.svg" alt="Voos" style="width:1.4rem;height:1.4rem;vertical-align:middle;"></span>
+              <h2>Reservas & Voos</h2>
+            </div>
+
+            <div class="faq-item aberto">
+              <div class="faq-pergunta">
+                <span>Como posso fazer uma reserva de voo com a FlySafe?</span>
+                <div class="faq-icone">+</div>
+              </div>
+              <div class="faq-resposta">
+                <div class="faq-resposta-inner">
+                  Pode contactar-nos por telefone (+244 948 186 792), e-mail (contacto@flysafe.ao) ou vir pessoalmente ao nosso escritório no Edifício Fartec, 2.º Andar, Luanda. A nossa equipa irá ajudá-lo a encontrar o melhor voo e confirmar a reserva geralmente em menos de 2 horas.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-pergunta">
+                <span>Quanto tempo demora a confirmar a reserva?</span>
+                <div class="faq-icone">+</div>
+              </div>
+              <div class="faq-resposta">
+                <div class="faq-resposta-inner">
+                  Na maioria dos casos a confirmação é imediata. Em situações de alta procura ou para destinos especiais, pode demorar até 24 horas. Receberá o bilhete eletrónico por e-mail assim que a reserva for confirmada.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-pergunta">
+                <span>A FlySafe emite bilhetes para todas as companhias aéreas?</span>
+                <div class="faq-icone">+</div>
+              </div>
+              <div class="faq-resposta">
+                <div class="faq-resposta-inner">
+                  Trabalhamos com mais de 500 companhias aéreas em todo o mundo, incluindo TAAG, TAP Air Portugal, Ethiopian Airlines, Emirates, Qatar Airways e muitas outras. Se tiver uma companhia específica em mente, contacte-nos e verificamos a disponibilidade.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-pergunta">
+                <span>O preço indicado inclui bagagem de porão?</span>
+                <div class="faq-icone">+</div>
+              </div>
+              <div class="faq-resposta">
+                <div class="faq-resposta-inner">
+                  Depende da tarifa escolhida. Algumas tarifas incluem bagagem de porão, outras apenas bagagem de mão. Ao apresentar-lhe as opções, indicamos claramente o que está incluído. Recomendamos sempre a verificação antes de confirmar.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagamentos -->
+          <div class="faq-secao" id="pagamentos">
+            <div class="faq-secao-titulo">
+              <span class="emoji"><img src="../imagens/pagamento.svg" alt="Pagamento" style="width:1.4rem;height:1.4rem;vertical-align:middle;"></span>
+              <h2>Pagamentos</h2>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-pergunta">
+                <span>Quais são os métodos de pagamento aceites?</span>
+                <div class="faq-icone">+</div>
+              </div>
+              <div class="faq-resposta">
+                <div class="faq-resposta-inner">
+                  Aceitamos Multicaixa Express, Transferência Bancária (Kwanza e USD), Cartão de Crédito/Débito (Visa e Mastercard) e pagamento em dinheiro no nosso escritório. Para reservas corporativas, aceitamos também faturação mensal.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-pergunta">
+                <span>O meu pagamento é seguro?</span>
+                <div class="faq-icone">+</div>
+              </div>
+              <div class="faq-resposta">
+                <div class="faq-resposta-inner">
+                  Sim, absolutamente. Utilizamos certificados SSL e sistemas de encriptação de ponta. Os dados do seu cartão nunca são armazenados nos nossos servidores. Todos os pagamentos são processados por gateways bancários certificados e de confiança.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cancelamentos -->
+          <div class="faq-secao" id="cancelamentos">
+            <div class="faq-secao-titulo">
+              <span class="emoji"><img src="../imagens/cancelamento.svg" alt="Cancelamento" style="width:1.4rem;height:1.4rem;vertical-align:middle;"></span>
+              <h2>Cancelamentos & Alterações</h2>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-pergunta">
+                <span>Posso cancelar ou alterar a minha reserva?</span>
+                <div class="faq-icone">+</div>
+              </div>
+              <div class="faq-resposta">
+                <div class="faq-resposta-inner">
+                  Sim. As políticas de cancelamento dependem das regras específicas de cada companhia aérea e da tarifa escolhida. A FlySafe cobra uma taxa administrativa de serviço para processar as alterações. Recomendamos entrar em contacto o mais cedo possível — quanto mais antecedência, mais fácil e económico será o processo.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-pergunta">
+                <span>O que acontece se a companhia aérea cancelar o meu voo?</span>
+                <div class="faq-icone">+</div>
+              </div>
+              <div class="faq-resposta">
+                <div class="faq-resposta-inner">
+                  Em caso de cancelamento por parte da companhia aérea, tem direito a reembolso total ou a ser realocado num voo alternativo. A nossa equipa contactará imediatamente para ajudar a resolver a situação da melhor forma possível, incluindo novos bilhetes e alojamento de emergência se necessário.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Documentos -->
+          <div class="faq-secao" id="documentos">
+            <div class="faq-secao-titulo">
+              <span class="emoji"><img src="../imagens/documento.svg" alt="Documentos" style="width:1.4rem;height:1.4rem;vertical-align:middle;"></span>
+              <h2>Documentos & Vistos</h2>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-pergunta">
+                <span>A FlySafe ajuda com o processo de visto?</span>
+                <div class="faq-icone">+</div>
+              </div>
+              <div class="faq-resposta">
+                <div class="faq-resposta-inner">
+                  Sim! Oferecemos assessoria completa de vistos. Analisamos o seu perfil, informamos sobre os requisitos específicos de cada país, indicamos os documentos necessários e acompanhamos todo o processo. A nossa taxa de sucesso em pedidos de visto é de 97%.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-pergunta">
+                <span>Quanto tempo leva a processar um visto?</span>
+                <div class="faq-icone">+</div>
+              </div>
+              <div class="faq-resposta">
+                <div class="faq-resposta-inner">
+                  Depende do país e do tipo de visto. Em geral, vistos Schengen (Europa) demoram 15 a 30 dias. Vistos dos EUA ou Reino Unido podem demorar 45 a 90 dias. Recomendamos iniciar o processo com pelo menos 3 meses de antecedência em relação à data de viagem.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Suporte -->
+          <div class="faq-secao" id="suporte">
+            <div class="faq-secao-titulo">
+              <span class="emoji"><img src="../imagens/emergencia.svg" alt="Emergência" style="width:1.4rem;height:1.4rem;vertical-align:middle;"></span>
+              <h2>Suporte</h2>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-pergunta">
+                <span>Existe suporte durante a viagem?</span>
+                <div class="faq-icone">+</div>
+              </div>
+              <div class="faq-resposta">
+                <div class="faq-resposta-inner">
+                  Sim! O nosso suporte está disponível 24 horas por dia, 7 dias por semana para clientes em viagem. Pode contactar-nos por WhatsApp (+244 953 656 194) ou e-mail (suporte@flysafe.ao). Estamos sempre aqui, independentemente do fuso horário.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA Suporte -->
+          <div class="suporte-cta">
+            <h3>Ainda tem dúvidas?</h3>
+            <p>A nossa equipa está disponível para responder a qualquer questão personalizada.</p>
+            <div class="suporte-btns">
+              <a href="contactos.html" class="btn btn-primary">Enviar Mensagem</a>
+              <a href="tel:+244948186792" class="btn btn-outline">Ligar Agora</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="logo"><div class="logo-mark"><img src="../imagens/aviao.svg" alt="FlySafe" style="width:1em;height:1em;vertical-align:middle;filter:brightness(0) invert(1);"></div><span class="logo-text">Fly<span>Safe</span></span></div><p>A sua agência de confiança em Luanda.</p><div class="footer-social"><a href="https://facebook.com/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no Facebook"><img src="../imagens/facebook.svg" alt="Facebook" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="https://instagram.com/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no Instagram"><img src="../imagens/instagram.svg" alt="Instagram" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="https://linkedin.com/company/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no LinkedIn"><img src="../imagens/linkedin.svg" alt="LinkedIn" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="mailto:geral@flysafe.ao" class="social-btn" aria-label="Enviar e-mail à FlySafe"><img src="../imagens/email.svg" alt="Email" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a></div></div>
+        <div class="footer-col"><h2>Empresa</h2><ul><li><a href="sobre.html">Sobre Nós</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="blog.html">Blog</a></li><li><a href="testemunhos.html">Testemunhos</a></li></ul></div>
+        <div class="footer-col"><h2>Serviços</h2><ul><li><a href="servicos.html">Reserva de Voos</a></li><li><a href="servicos.html">Pacotes Turísticos</a></li><li><a href="servicos.html">Seguro de Viagem</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+        <div class="footer-col"><h2>Legal</h2><ul><li><a href="privacidade.html">Privacidade</a></li><li><a href="termos.html">Termos de Uso</a></li><li><a href="mapa-site.html">Mapa do Site</a></li><li><a href="contactos.html">Contactos</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 FlySafe Agência de Viagens — Luanda, Angola.</span><span>Feito com ✈ em Luanda</span></div>
+    </div>
+  </footer>
+
+  <script src="../js/menu.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/cookie-consent.js"></script>
+  <script src="../js/voltar-topo.js"></script>
+</body>
+</html>

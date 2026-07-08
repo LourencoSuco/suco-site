@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeria de Destinos — Lisboa, Cape Town, Dubai e Mais | FlySafe</title>
+  <meta name="description" content="Explore os destinos mais procurados pelos clientes da FlySafe a partir de Luanda: África, Europa, Américas e Ásia. Inspire-se para a sua próxima viagem.">
+  <link rel="canonical" href="https://www.flysafe.co.ao/paginas/galeria.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="../imagens/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../imagens/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../imagens/favicon-180.png">
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/dark-mode.js"></script>
+  <style>
+    .filtros {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 44px;
+    }
+
+    .filtro-btn {
+      padding: 10px 24px;
+      border-radius: 50px;
+      border: 2px solid var(--gray-lt);
+      background: var(--bg-superficie);
+      color: var(--dark);
+      font-family: var(--fonte-corpo);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filtro-btn.ativo,
+    .filtro-btn:hover {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    /* Grid de destinos — mesma estrutura de cards usada no
+       índice (secção "Destinos Populares"), para manter
+       consistência visual entre as páginas. */
+    .destinos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .destino-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+    }
+
+    .destino-bg {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      transition: transform 0.5s ease;
+    }
+
+    .destino-card:hover .destino-bg { transform: scale(1.06); }
+
+    .destino-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 50%);
+    }
+
+    .destino-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 22px;
+    }
+
+    .destino-info h3 { color: var(--white); font-size: 1.1rem; }
+    .destino-info span { color: var(--gold-lt); font-size: 0.85rem; font-weight: 600; }
+
+    /* Números destaque */
+    .numeros-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    .numero-card {
+      background: var(--bg-superficie);
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--blue);
+    }
+
+    .numero-card .num {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(1.8rem, 7vw, 2.8rem);
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .numero-card p { font-size: 0.9rem; margin-top: 6px; }
+
+    @media (max-width: 900px) {
+      .destinos-grid { grid-template-columns: 1fr 1fr; }
+      .numeros-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .destinos-grid { grid-template-columns: 1fr; }
+      .numeros-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .numero-card { padding: 24px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="logo">
+        <div class="logo-mark"><img src="../imagens/aviao.svg" alt="FlySafe" style="width:1em;height:1em;vertical-align:middle;filter:brightness(0) invert(1);"></div>
+        <span class="logo-text">Fly<span>Safe</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Início</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="galeria.html" class="ativo">Galeria</a>
+        <a href="blog.html">Blog</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contactos.html" class="nav-cta">Contactar</a>
+      </div>
+      <button class="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="menu-overlay"></div>
+
+  <div class="breadcrumb">
+    <div class="container breadcrumb-inner">
+      <a href="../index.html">Início</a><span>/</span><span>Galeria & Portefólio</span>
+    </div>
+  </div>
+
+  <section class="hero-interno">
+    <div class="container">
+      <span class="tag" style="color:var(--gold-lt); background:rgba(0,87,184,0.15); border-color:rgba(0,87,184,0.3);">Inspire-se</span>
+      <h1>Galeria de Destinos</h1>
+      <p>Uma janela para o mundo. Descubra os destinos mais deslumbrantes onde os nossos clientes já viajaram.</p>
+    </div>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section class="secao-sm">
+    <div class="container">
+      <div class="numeros-grid">
+        <div class="numero-card"><div class="num">120+</div><p>Destinos cobertos</p></div>
+        <div class="numero-card"><div class="num">5K+</div><p>Clientes viajaram</p></div>
+        <div class="numero-card"><div class="num">8</div><p>Anos de experiência</p></div>
+        <div class="numero-card"><div class="num">98%</div><p>Satisfação garantida</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section class="secao secao-alt">
+    <div class="container">
+      <h2 class="titulo-secao">Os Nossos Destinos</h2>
+      <div class="linha-ouro"></div>
+      <p class="subtitulo-secao">De Angola para o mundo. Cada viagem é uma história única.</p>
+      <div class="destinos-cabecalho">
+        <span class="destinos-eyebrow">Inspire-se</span>
+      </div>
+
+      <div class="filtros">
+        <button class="filtro-btn ativo">Todos</button>
+        <button class="filtro-btn">Europa</button>
+        <button class="filtro-btn">África</button>
+        <button class="filtro-btn">Américas</button>
+        <button class="filtro-btn">Ásia & Médio Oriente</button>
+      </div>
+
+      <div class="destinos-grid">
+
+        <div class="destino-card">
+          <img src="../imagens/lisboa.jpg" alt="Lisboa, Portugal" class="destino-bg" style="object-fit:cover;">
+          <div class="destino-overlay"></div>
+          <div class="destino-info">
+            <h3>Lisboa, Portugal</h3>
+            <span>Europa · A partir de $650</span>
+          </div>
+        </div>
+
+        <div class="destino-card">
+          <img src="../imagens/africa.jpg" alt="Cape Town, África do Sul" class="destino-bg" style="object-fit:cover;">
+          <div class="destino-overlay"></div>
+          <div class="destino-info">
+            <h3>Cape Town, África do Sul</h3>
+            <span>África · A partir de $380</span>
+          </div>
+        </div>
+
+        <div class="destino-card">
+          <img src="../imagens/america.jpg" alt="São Paulo, Brasil" class="destino-bg" style="object-fit:cover;">
+          <div class="destino-overlay"></div>
+          <div class="destino-info">
+            <h3>São Paulo, Brasil</h3>
+            <span>Américas · A partir de $820</span>
+          </div>
+        </div>
+
+        <div class="destino-card">
+          <img src="../imagens/hotel.jpg" alt="Dubai, Emirados" class="destino-bg" style="object-fit:cover;">
+          <div class="destino-overlay"></div>
+          <div class="destino-info">
+            <h3>Dubai, Emirados</h3>
+            <span>Médio Oriente · A partir de $910</span>
+          </div>
+        </div>
+
+        <div class="destino-card">
+          <img src="../imagens/safari.jpg" alt="Nairóbi, Quénia" class="destino-bg" style="object-fit:cover;">
+          <div class="destino-overlay"></div>
+          <div class="destino-info">
+            <h3>Nairóbi, Quénia</h3>
+            <span>África · A partir de $420</span>
+          </div>
+        </div>
+
+        <div class="destino-card">
+          <img src="../imagens/esperanca.jpg" alt="Paris, França" class="destino-bg" style="object-fit:cover;">
+          <div class="destino-overlay"></div>
+          <div class="destino-info">
+            <h3>Paris, França</h3>
+            <span>Europa · A partir de $780</span>
+          </div>
+        </div>
+
+        <div class="destino-card">
+          <img src="../imagens/familia.jpg" alt="Accra, Gana" class="destino-bg" style="object-fit:cover;">
+          <div class="destino-overlay"></div>
+          <div class="destino-info">
+            <h3>Accra, Gana</h3>
+            <span>África · A partir de $350</span>
+          </div>
+        </div>
+
+        <div class="destino-card">
+          <img src="../imagens/ana.jpg" alt="Tóquio, Japão" class="destino-bg" style="object-fit:cover;">
+          <div class="destino-overlay"></div>
+          <div class="destino-info">
+            <h3>Tóquio, Japão</h3>
+            <span>Ásia · A partir de $1.200</span>
+          </div>
+        </div>
+
+        <div class="destino-card">
+          <img src="../imagens/ines.jpg" alt="Nova Iorque, EUA" class="destino-bg" style="object-fit:cover;">
+          <div class="destino-overlay"></div>
+          <div class="destino-info">
+            <h3>Nova Iorque, EUA</h3>
+            <span>Américas · A partir de $990</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="secao" style="background:linear-gradient(135deg,var(--navy),#003580); text-align:center;">
+    <div class="container">
+      <h2 style="color:var(--white); margin-bottom:16px;">O Seu Próximo Destino Aguarda</h2>
+      <p style="color:rgba(255,255,255,0.7); max-width:500px; margin:0 auto 32px;">Deixe a FlySafe tratar de tudo. Contacte-nos e planeamos a viagem dos seus sonhos.</p>
+      <a href="contactos.html" class="btn btn-primary">Planear a Minha Viagem</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="logo"><div class="logo-mark"><img src="../imagens/aviao.svg" alt="FlySafe" style="width:1em;height:1em;vertical-align:middle;filter:brightness(0) invert(1);"></div><span class="logo-text">Fly<span>Safe</span></span></div><p>A sua agência de confiança em Luanda.</p><div class="footer-social"><a href="https://facebook.com/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no Facebook"><img src="../imagens/facebook.svg" alt="Facebook" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="https://instagram.com/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no Instagram"><img src="../imagens/instagram.svg" alt="Instagram" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="https://linkedin.com/company/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no LinkedIn"><img src="../imagens/linkedin.svg" alt="LinkedIn" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="mailto:geral@flysafe.ao" class="social-btn" aria-label="Enviar e-mail à FlySafe"><img src="../imagens/email.svg" alt="Email" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a></div></div>
+        <div class="footer-col"><h2>Empresa</h2><ul><li><a href="sobre.html">Sobre Nós</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="blog.html">Blog</a></li><li><a href="testemunhos.html">Testemunhos</a></li></ul></div>
+        <div class="footer-col"><h2>Serviços</h2><ul><li><a href="servicos.html">Reserva de Voos</a></li><li><a href="servicos.html">Pacotes Turísticos</a></li><li><a href="servicos.html">Seguro de Viagem</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+        <div class="footer-col"><h2>Legal</h2><ul><li><a href="privacidade.html">Privacidade</a></li><li><a href="termos.html">Termos de Uso</a></li><li><a href="mapa-site.html">Mapa do Site</a></li><li><a href="contactos.html">Contactos</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 FlySafe Agência de Viagens — Luanda, Angola.</span><span>Feito com ✈ em Luanda</span></div>
+    </div>
+  </footer>
+
+  <script src="../js/menu.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/cookie-consent.js"></script>
+  <script src="../js/voltar-topo.js"></script>
+</body>
+</html>

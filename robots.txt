@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /paginas/cadastro-email.html
+Disallow: /paginas/mapa-site.html
+
+Sitemap: https://www.flysafe.co.ao/sitemap.xml

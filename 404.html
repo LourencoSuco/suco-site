@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Destino Não Encontrado | FlySafe</title>
+  <meta name="description" content="A página que procurava não foi encontrada. Volte ao início ou explore os nossos serviços, destinos e contactos.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://www.flysafe.co.ao/404.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="imagens/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="imagens/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="imagens/favicon-180.png">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/dark-mode.js"></script>
+  <style>
+    .pagina-404 {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--navy) 0%, #003580 60%, #004aad 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pagina-404::before {
+      content: '404';
+      position: absolute;
+      font-family: var(--fonte-titulo);
+      font-size: 30vw;
+      font-weight: 900;
+      color: rgba(255,255,255,0.03);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .aviao-404 {
+      font-size: 4rem;
+      animation: voar 4s ease-in-out infinite;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes voar {
+      0% { transform: translateX(-20px) rotate(-5deg) translateY(0); }
+      25% { transform: translateX(0px) rotate(0deg) translateY(-12px); }
+      50% { transform: translateX(20px) rotate(5deg) translateY(0); }
+      75% { transform: translateX(0px) rotate(0deg) translateY(-8px); }
+      100% { transform: translateX(-20px) rotate(-5deg) translateY(0); }
+    }
+
+    .codigo-erro {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(5rem, 15vw, 9rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .codigo-erro span { color: var(--gold); }
+
+    .titulo-erro {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      color: var(--white);
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .desc-erro {
+      color: rgba(255,255,255,0.65);
+      font-size: 1.05rem;
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .erro-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 56px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .links-rapidos {
+      background: rgba(255,255,255,0.08);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 28px 36px;
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+      width: 100%;
+    }
+
+    .links-rapidos h2 {
+      color: var(--gold);
+      font-family: var(--fonte-corpo);
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .links-rapidos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .link-rapido {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.8);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: var(--transition);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .link-rapido:hover {
+      background: rgba(255,255,255,0.14);
+      color: var(--gold);
+      border-color: rgba(0,87,184,0.3);
+    }
+
+    .link-rapido .emoji { font-size: 1.4rem; }
+
+    /* Rota alternativa visual */
+    .rota-visual {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 32px 0;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.85rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .rota-visual .ponto {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .rota-visual .linha {
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.15);
+      position: relative;
+    }
+
+    .rota-visual .linha::after {
+      content: '✈';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1rem;
+      color: rgba(255,255,255,0.4);
+      background: transparent;
+    }
+
+    @media (max-width: 600px) {
+      .links-rapidos-grid { grid-template-columns: repeat(2, 1fr); }
+      .links-rapidos { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="pagina-404">
+
+    <div class="aviao-404"><img src="imagens/aviao-404.svg" alt="404" style="width:100%;height:100%;object-fit:contain;"></div>
+
+    <div class="codigo-erro">4<span>0</span>4</div>
+
+    <h1 class="titulo-erro">Destino Não Encontrado</h1>
+
+    <p class="desc-erro">
+      Parece que o seu voo saiu da rota. A página que procura não existe ou foi movida para um novo terminal. Mas não se preocupe — temos muitas outras rotas disponíveis!
+    </p>
+
+    <div class="rota-visual">
+      <div class="ponto"></div>
+      <div class="linha"></div>
+      <div class="ponto"></div>
+    </div>
+
+    <div class="erro-btns">
+      <a href="index.html" class="btn btn-primary">🏠 Voltar ao Início</a>
+      <a href="paginas/contactos.html" class="btn btn-outline">Precisa de Ajuda?</a>
+    </div>
+
+    <div class="links-rapidos">
+      <h2>Rotas Sugeridas</h2>
+      <div class="links-rapidos-grid">
+        <a href="paginas/servicos.html" class="link-rapido">
+          <span class="emoji"><img src="imagens/aviao.svg" alt="Voos" style="width:1.4rem;height:1.4rem;vertical-align:middle;"></span>
+          Serviços
+        </a>
+        <a href="paginas/galeria.html" class="link-rapido">
+          <span class="emoji"><img src="imagens/mundo.svg" alt="Destinos" style="width:1.4rem;height:1.4rem;vertical-align:middle;"></span>
+          Destinos
+        </a>
+        <a href="paginas/sobre.html" class="link-rapido">
+          <span class="emoji"><img src="imagens/edificio.svg" alt="Corporativo" style="width:1.4rem;height:1.4rem;vertical-align:middle;"></span>
+          Sobre Nós
+        </a>
+        <a href="paginas/blog.html" class="link-rapido">
+          <span class="emoji"><img src="imagens/documento.svg" alt="Formulário" style="width:1.4rem;height:1.4rem;vertical-align:middle;"></span>
+          Blog
+        </a>
+        <a href="paginas/faq.html" class="link-rapido">
+          <span class="emoji"><img src="imagens/faq.svg" alt="FAQ" style="width:1.4rem;height:1.4rem;vertical-align:middle;"></span>
+          FAQ
+        </a>
+        <a href="paginas/contactos.html" class="link-rapido">
+          <span class="emoji"><img src="imagens/telefone.svg" alt="Contacto" style="width:1.4rem;height:1.4rem;vertical-align:middle;"></span>
+          Contactos
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/analytics.js"></script>
+  <script src="js/cookie-consent.js"></script>
+  <script src="js/voltar-topo.js"></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa do Site | FlySafe</title>
+  <meta name="description" content="Veja todas as páginas do site da FlySafe: serviços, destinos, blog, contactos e informações legais.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/png" sizes="32x32" href="../imagens/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../imagens/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../imagens/favicon-180.png">
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/dark-mode.js"></script>
+  <style>
+    .mapa-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    .mapa-coluna {
+      background: var(--bg-superficie);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .mapa-coluna-titulo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .mapa-coluna-titulo .icone {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .mapa-coluna-titulo h2 {
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .mapa-links { display: flex; flex-direction: column; gap: 2px; }
+
+    .mapa-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: var(--gray);
+      font-size: 0.9rem;
+      transition: var(--transition);
+      border-left: 2px solid transparent;
+    }
+
+    .mapa-link:hover {
+      background: var(--off-white);
+      color: var(--blue);
+      border-left-color: var(--gold);
+      padding-left: 16px;
+    }
+
+    .mapa-link .seta {
+      margin-left: auto;
+      opacity: 0;
+      color: var(--gold);
+      transition: var(--transition);
+    }
+
+    .mapa-link:hover .seta { opacity: 1; }
+
+    .mapa-link.sub {
+      padding-left: 24px;
+      font-size: 0.85rem;
+      color: #999;
+    }
+
+    .mapa-link.sub:hover { padding-left: 28px; }
+
+    .busca-strip {
+      background: var(--bg-superficie);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .busca-strip h3 { margin-bottom: 8px; }
+    .busca-strip p { margin-bottom: 24px; }
+
+    .busca-row {
+      display: flex;
+      gap: 12px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .busca-row input {
+      flex: 1;
+      padding: 13px 20px;
+      border: 2px solid var(--gray-lt);
+      border-radius: 50px;
+      font-family: var(--fonte-corpo);
+      font-size: 0.95rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .busca-row input:focus { border-color: var(--blue); }
+
+    @media (max-width: 1000px) {
+      .mapa-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .mapa-grid { grid-template-columns: 1fr; }
+      .busca-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="logo">
+        <div class="logo-mark"><img src="../imagens/aviao.svg" alt="FlySafe" style="width:1em;height:1em;vertical-align:middle;filter:brightness(0) invert(1);"></div>
+        <span class="logo-text">Fly<span>Safe</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Início</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="blog.html">Blog</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contactos.html" class="nav-cta">Contactar</a>
+      </div>
+      <button class="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="menu-overlay"></div>
+
+  <div class="breadcrumb">
+    <div class="container breadcrumb-inner">
+      <a href="../index.html">Início</a><span>/</span><span>Mapa do Site</span>
+    </div>
+  </div>
+
+  <section class="hero-interno">
+    <div class="container">
+      <span class="tag" style="color:var(--gold-lt); background:rgba(0,87,184,0.15); border-color:rgba(0,87,184,0.3);">Navegação</span>
+      <h1>Mapa do Site</h1>
+      <p>Uma visão completa de toda a estrutura do portal FlySafe. Encontre rapidamente o que procura.</p>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container">
+
+      <div class="mapa-grid">
+
+        <!-- Institucional -->
+        <div class="mapa-coluna">
+          <div class="mapa-coluna-titulo">
+            <div class="icone"><img src="../imagens/edificio.svg" alt="Empresa" style="width:2rem;height:2rem;"></div>
+            <h2>Institucional</h2>
+          </div>
+          <div class="mapa-links">
+            <a href="../index.html" class="mapa-link">Página Inicial <span class="seta">→</span></a>
+            <a href="sobre.html" class="mapa-link">Sobre Nós <span class="seta">→</span></a>
+            <a href="sobre.html#equipa" class="mapa-link sub">↳ Equipa Técnica <span class="seta">→</span></a>
+            <a href="galeria.html" class="mapa-link">Galeria de Destinos <span class="seta">→</span></a>
+            <a href="testemunhos.html" class="mapa-link">Testemunhos <span class="seta">→</span></a>
+            <a href="blog.html" class="mapa-link">Blog de Viagens <span class="seta">→</span></a>
+          </div>
+        </div>
+
+        <!-- Serviços -->
+        <div class="mapa-coluna">
+          <div class="mapa-coluna-titulo">
+            <div class="icone"><img src="../imagens/aviao.svg" alt="Serviços" style="width:2rem;height:2rem;"></div>
+            <h2>Serviços</h2>
+          </div>
+          <div class="mapa-links">
+            <a href="servicos.html" class="mapa-link">Todos os Serviços <span class="seta">→</span></a>
+            <a href="servicos.html" class="mapa-link sub">↳ Reserva de Voos <span class="seta">→</span></a>
+            <a href="servicos.html" class="mapa-link sub">↳ Pacotes Turísticos <span class="seta">→</span></a>
+            <a href="servicos.html" class="mapa-link sub">↳ Seguro de Viagem <span class="seta">→</span></a>
+            <a href="servicos.html" class="mapa-link sub">↳ Assessoria de Vistos <span class="seta">→</span></a>
+            <a href="servicos.html" class="mapa-link sub">↳ Viagens Corporativas <span class="seta">→</span></a>
+            <a href="servicos.html" class="mapa-link sub">↳ Destinos Africanos <span class="seta">→</span></a>
+          </div>
+        </div>
+
+        <!-- Suporte -->
+        <div class="mapa-coluna">
+          <div class="mapa-coluna-titulo">
+            <div class="icone"><img src="../imagens/emergencia.svg" alt="Emergência" style="width:2rem;height:2rem;"></div>
+            <h2>Suporte</h2>
+          </div>
+          <div class="mapa-links">
+            <a href="contactos.html" class="mapa-link">Contactos <span class="seta">→</span></a>
+            <a href="faq.html" class="mapa-link">Perguntas Frequentes <span class="seta">→</span></a>
+            <a href="faq.html#reservas" class="mapa-link sub">↳ Reservas & Voos <span class="seta">→</span></a>
+            <a href="faq.html#pagamentos" class="mapa-link sub">↳ Pagamentos <span class="seta">→</span></a>
+            <a href="faq.html#cancelamentos" class="mapa-link sub">↳ Cancelamentos <span class="seta">→</span></a>
+            <a href="faq.html#documentos" class="mapa-link sub">↳ Documentos & Vistos <span class="seta">→</span></a>
+            <a href="cadastro-email.html" class="mapa-link">Newsletter <span class="seta">→</span></a>
+          </div>
+        </div>
+
+        <!-- Legal -->
+        <div class="mapa-coluna">
+          <div class="mapa-coluna-titulo">
+            <div class="icone">⚖</div>
+            <h2>Legal</h2>
+          </div>
+          <div class="mapa-links">
+            <a href="privacidade.html" class="mapa-link">Política de Privacidade <span class="seta">→</span></a>
+            <a href="privacidade.html#recolha" class="mapa-link sub">↳ Dados Recolhidos <span class="seta">→</span></a>
+            <a href="privacidade.html#direitos" class="mapa-link sub">↳ Os Seus Direitos <span class="seta">→</span></a>
+            <a href="privacidade.html#cookies" class="mapa-link sub">↳ Gestão de Cookies <span class="seta">→</span></a>
+            <a href="termos.html" class="mapa-link">Termos e Condições <span class="seta">→</span></a>
+            <a href="termos.html#cancelamentos" class="mapa-link sub">↳ Cancelamentos <span class="seta">→</span></a>
+            <a href="mapa-site.html" class="mapa-link">Mapa do Site <span class="seta">→</span></a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Busca -->
+      <div class="busca-strip">
+        <h3>Não encontrou o que procurava?</h3>
+        <p>A nossa equipa de consultores está disponível para ajudar com qualquer questão.</p>
+        <div class="busca-row">
+          <input type="text" placeholder="Pesquisar no site...">
+          <a href="contactos.html" class="btn btn-navy">Contactar</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="logo"><div class="logo-mark"><img src="../imagens/aviao.svg" alt="FlySafe" style="width:1em;height:1em;vertical-align:middle;filter:brightness(0) invert(1);"></div><span class="logo-text">Fly<span>Safe</span></span></div><p>A sua agência de confiança em Luanda.</p><div class="footer-social"><a href="https://facebook.com/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no Facebook"><img src="../imagens/facebook.svg" alt="Facebook" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="https://instagram.com/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no Instagram"><img src="../imagens/instagram.svg" alt="Instagram" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="https://linkedin.com/company/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no LinkedIn"><img src="../imagens/linkedin.svg" alt="LinkedIn" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="mailto:geral@flysafe.ao" class="social-btn" aria-label="Enviar e-mail à FlySafe"><img src="../imagens/email.svg" alt="Email" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a></div></div>
+        <div class="footer-col"><h2>Empresa</h2><ul><li><a href="sobre.html">Sobre Nós</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="blog.html">Blog</a></li><li><a href="testemunhos.html">Testemunhos</a></li></ul></div>
+        <div class="footer-col"><h2>Serviços</h2><ul><li><a href="servicos.html">Reserva de Voos</a></li><li><a href="servicos.html">Pacotes Turísticos</a></li><li><a href="servicos.html">Seguro de Viagem</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+        <div class="footer-col"><h2>Legal</h2><ul><li><a href="privacidade.html">Privacidade</a></li><li><a href="termos.html">Termos de Uso</a></li><li><a href="mapa-site.html">Mapa do Site</a></li><li><a href="contactos.html">Contactos</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 FlySafe Agência de Viagens — Luanda, Angola.</span><span>Feito com ✈ em Luanda</span></div>
+    </div>
+  </footer>
+
+  <script src="../js/menu.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/cookie-consent.js"></script>
+  <script src="../js/voltar-topo.js"></script>
+</body>
+</html>

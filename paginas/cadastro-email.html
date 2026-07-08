@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscrever Newsletter de Viagens | FlySafe</title>
+  <meta name="description" content="Receba ofertas exclusivas, dicas de viagem e novidades da FlySafe diretamente no seu e-mail.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/png" sizes="32x32" href="../imagens/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../imagens/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../imagens/favicon-180.png">
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/dark-mode.js"></script>
+  <style>
+    .cadastro-page {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--navy) 0%, #003580 60%, #004aad 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cadastro-page::before {
+      content: '✈';
+      position: absolute;
+      font-size: 320px;
+      color: rgba(255,255,255,0.03);
+      right: -40px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-15deg);
+    }
+
+    .cadastro-page::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("../imagens/padrao-fundo.svg");
+    }
+
+    .cadastro-card {
+      background: var(--bg-superficie);
+      border-radius: 24px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      padding: 40px 40px 32px;
+      text-align: center;
+    }
+
+    .card-header .icone-grande {
+      font-size: 3rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .card-header h1 { color: var(--white); margin-bottom: 8px; font-size: 1.7rem; }
+    .card-header p { color: rgba(255,255,255,0.72); font-size: 0.95rem; }
+
+    .beneficios {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .beneficio-tag {
+      background: rgba(255,255,255,0.12);
+      color: var(--gold-lt);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .card-body { padding: 36px 40px 40px; }
+
+    .divisor {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .divisor::before,
+    .divisor::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gray-lt);
+    }
+
+    .divisor span { color: var(--gray); font-size: 0.82rem; white-space: nowrap; }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    .checkbox-group label {
+      font-size: 0.85rem;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    .checkbox-group label a { color: var(--blue); font-weight: 600; }
+    .checkbox-group label a:hover { color: var(--gold); }
+
+    .btn-subscrever {
+      width: 100%;
+      justify-content: center;
+      padding: 16px;
+      font-size: 1rem;
+      margin-top: 20px;
+    }
+
+    .voltar-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: var(--gray);
+      font-size: 0.88rem;
+      transition: var(--transition);
+    }
+
+    .voltar-link:hover { color: var(--blue); }
+
+    /* Garantias */
+    .garantias {
+      background: var(--off-white);
+      border-top: 1px solid var(--gray-lt);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .garantia-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    .garantia-item .check { color: #22c55e; font-weight: 700; }
+
+    /* Social prova */
+    .social-prova {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,0.1);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50px;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .social-prova .avatares {
+      display: flex;
+    }
+
+    .social-prova .av {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      margin-left: -8px;
+    }
+
+    .social-prova .av:first-child { margin-left: 0; }
+    .social-prova p { color: rgba(255,255,255,0.85); font-size: 0.82rem; }
+    .social-prova strong { color: var(--gold); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .cadastro-page::before { font-size: 220px; right: -60px; }
+      .card-header { padding: 32px 28px 26px; }
+      .card-body { padding: 28px 28px 32px; }
+      .garantias { padding: 18px 20px; gap: 14px; }
+    }
+
+    @media (max-width: 480px) {
+      .cadastro-page { padding: 24px 14px; }
+      .cadastro-page::before { font-size: 160px; right: -50px; }
+      .card-header { padding: 28px 20px 22px; }
+      .card-header .icone-grande { font-size: 2.4rem; }
+      .card-header h1 { font-size: 1.4rem; }
+      .card-body { padding: 24px 20px 28px; }
+      .beneficios { gap: 6px; }
+      .beneficio-tag { font-size: 0.72rem; padding: 4px 10px; }
+      .garantias {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 16px 20px;
+      }
+      .social-prova {
+        position: static;
+        transform: none;
+        margin-top: 20px;
+        width: fit-content;
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header mínimo -->
+  <header style="background:rgba(0,33,71,0.95); padding:16px 0; position:fixed; top:0; left:0; right:0; z-index:100; border-bottom:1px solid rgba(255,255,255,0.1);">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <a href="../index.html" class="logo">
+        <div class="logo-mark"><img src="../imagens/aviao.svg" alt="FlySafe" style="width:1em;height:1em;vertical-align:middle;filter:brightness(0) invert(1);"></div>
+        <span class="logo-text" style="color:white;">Fly<span>Safe</span></span>
+      </a>
+      <a href="../index.html" style="color:rgba(255,255,255,0.7); font-size:0.9rem; transition:var(--transition);">← Voltar ao Início</a>
+    </div>
+  </header>
+
+  <div class="cadastro-page" style="padding-top:100px;">
+
+    <div class="cadastro-card">
+
+      <div class="card-header">
+        <span class="icone-grande">📩</span>
+        <h1>Ofertas Exclusivas</h1>
+        <p>Junte-se a mais de 5.000 viajantes e receba promoções de voos em primeira mão.</p>
+        <div class="beneficios">
+          <span class="beneficio-tag"><img src="../imagens/aviao.svg" alt="" style="width:1rem;height:1rem;vertical-align:middle;margin-right:4px;"> Voos em promoção</span>
+          <span class="beneficio-tag"><img src="../imagens/hotel.svg" alt="" style="width:1rem;height:1rem;vertical-align:middle;margin-right:4px;"> Pacotes exclusivos</span>
+          <span class="beneficio-tag">💡 Dicas de viagem</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+
+        <form id="form-newsletter" novalidate>
+
+          <div class="form-group">
+            <label for="newsletter-nome">Nome Próprio</label>
+            <input type="text" id="newsletter-nome" name="nome" class="form-control" placeholder="Ex: Lourenço" required>
+            <span class="erro-campo" data-erro-para="newsletter-nome"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="newsletter-email">O seu melhor E-mail</label>
+            <input type="email" id="newsletter-email" name="email" class="form-control" placeholder="exemplo@email.ao" required>
+            <span class="erro-campo" data-erro-para="newsletter-email"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="newsletter-destino">Destinos favoritos</label>
+            <select id="newsletter-destino" name="destino" class="form-control">
+              <option value="">Selecione uma preferência...</option>
+              <option>Europa (Portugal, Espanha, França...)</option>
+              <option>África (Cape Town, Nairóbi, Accra...)</option>
+              <option>Américas (Brasil, EUA, México...)</option>
+              <option>Ásia & Médio Oriente (Dubai, Japão...)</option>
+              <option>Todos os destinos</option>
+            </select>
+          </div>
+
+          <div class="divisor"><span>e também</span></div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:0.9rem; color:var(--gray);">
+              <input type="checkbox" name="pref-promocoes" style="accent-color:var(--navy); width:16px; height:16px;"> Promoções e ofertas especiais
+            </label>
+            <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:0.9rem; color:var(--gray);">
+              <input type="checkbox" name="pref-dicas" style="accent-color:var(--navy); width:16px; height:16px;"> Dicas e guias de viagem
+            </label>
+            <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:0.9rem; color:var(--gray);">
+              <input type="checkbox" name="pref-novidades" style="accent-color:var(--navy); width:16px; height:16px;"> Novidades sobre novos destinos
+            </label>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="termos-check" name="termos" required>
+            <label for="termos-check">
+              Concordo com a <a href="privacidade.html">Política de Privacidade</a> e autorizo o envio de comunicações da FlySafe. Posso cancelar a qualquer momento.
+            </label>
+            <span class="erro-campo" data-erro-para="termos-check"></span>
+          </div>
+
+          <div class="form-sucesso" id="newsletter-sucesso" hidden>
+            ✓ Subscrição confirmada! Em breve receberá as nossas melhores ofertas.
+          </div>
+
+          <button type="submit" class="btn btn-navy btn-subscrever" style="border:none; cursor:pointer;">
+            ✈ Quero Receber Promoções
+          </button>
+        </form>
+
+        <a href="../index.html" class="voltar-link">← Continuar a navegar sem subscrever</a>
+      </div>
+
+      <div class="garantias">
+        <div class="garantia-item"><span class="check">✓</span> Sem spam</div>
+        <div class="garantia-item"><span class="check">✓</span> Cancelar a qualquer momento</div>
+        <div class="garantia-item"><span class="check">✓</span> Dados protegidos</div>
+      </div>
+
+    </div>
+
+    <div class="social-prova">
+      <div class="avatares">
+        <div class="av">👩🏿</div>
+        <div class="av">👨🏿</div>
+        <div class="av">👩🏾</div>
+        <div class="av">+</div>
+      </div>
+      <p><strong>5.000+</strong> viajantes já subscreveram</p>
+    </div>
+
+  </div>
+
+  <script src="../js/validacao.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/cookie-consent.js"></script>
+  <script src="../js/voltar-topo.js"></script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidade | FlySafe</title>
+  <meta name="description" content="Saiba como a FlySafe recolhe, usa e protege os seus dados pessoais ao reservar voos, pacotes turísticos e seguros de viagem.">
+  <link rel="canonical" href="https://www.flysafe.co.ao/paginas/privacidade.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="../imagens/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../imagens/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../imagens/favicon-180.png">
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/dark-mode.js"></script>
+  <style>
+    .legal-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .legal-nav {
+      position: sticky;
+      top: 90px;
+      background: var(--bg-superficie);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .legal-nav h2 {
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .legal-nav a {
+      display: block;
+      padding: 9px 12px;
+      border-radius: 6px;
+      color: var(--gray);
+      font-size: 0.88rem;
+      margin-bottom: 3px;
+      transition: var(--transition);
+    }
+
+    .legal-nav a:hover { background: var(--off-white); color: var(--blue); }
+
+    .legal-content {
+      background: var(--bg-superficie);
+      border-radius: var(--radius);
+      padding: 52px;
+      box-shadow: var(--shadow);
+    }
+
+    .legal-content h1 { font-size: 2rem; margin-bottom: 6px; }
+    .data-atualizacao { color: var(--gray); font-size: 0.88rem; margin-bottom: 32px; }
+
+    .legal-section { margin-bottom: 40px; }
+    .legal-section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--gray-lt);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .legal-section h2 .num {
+      width: 28px;
+      height: 28px;
+      background: var(--gold);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .legal-section p, .legal-section li {
+      font-size: 0.95rem;
+      color: var(--gray);
+      margin-bottom: 10px;
+      line-height: 1.75;
+    }
+
+    .legal-section ul { padding-left: 0; }
+    .legal-section ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .legal-section ul li::before {
+      content: '—';
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .contact-legal {
+      background: var(--off-white);
+      border-radius: var(--radius-sm);
+      padding: 20px 24px;
+      margin-top: 12px;
+    }
+
+    .contact-legal a { color: var(--blue); font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .legal-layout { grid-template-columns: 1fr; }
+      .legal-nav { position: static; display: flex; gap: 8px; flex-wrap: wrap; }
+      .legal-nav h2 { display: none; }
+      .legal-content { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="logo">
+        <div class="logo-mark"><img src="../imagens/aviao.svg" alt="FlySafe" style="width:1em;height:1em;vertical-align:middle;filter:brightness(0) invert(1);"></div>
+        <span class="logo-text">Fly<span>Safe</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Início</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="blog.html">Blog</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contactos.html" class="nav-cta">Contactar</a>
+      </div>
+      <button class="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="menu-overlay"></div>
+
+  <div class="breadcrumb">
+    <div class="container breadcrumb-inner">
+      <a href="../index.html">Início</a><span>/</span><span>Política de Privacidade</span>
+    </div>
+  </div>
+
+  <section class="hero-interno">
+    <div class="container">
+      <span class="tag" style="color:var(--gold-lt); background:rgba(0,87,184,0.15); border-color:rgba(0,87,184,0.3);">Legal</span>
+      <h1>Política de Privacidade</h1>
+      <p>A sua privacidade é uma prioridade absoluta para a FlySafe. Saiba como tratamos os seus dados.</p>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container">
+      <div class="legal-layout">
+
+        <nav class="legal-nav">
+          <h2>Nesta Página</h2>
+          <a href="#intro">Introdução</a>
+          <a href="#recolha">1. Dados Recolhidos</a>
+          <a href="#finalidade">2. Finalidade</a>
+          <a href="#cookies">3. Cookies</a>
+          <a href="#partilha">4. Partilha de Dados</a>
+          <a href="#direitos">5. Os Seus Direitos</a>
+          <a href="#seguranca">6. Segurança</a>
+          <a href="#contacto">7. Contacto</a>
+        </nav>
+
+        <div class="legal-content">
+          <p class="data-atualizacao">Última atualização: 15 de Maio de 2026</p>
+
+          <div class="highlight-box" id="intro">
+            <strong>Resumo:</strong> A FlySafe não vende nem partilha os seus dados pessoais com terceiros para fins de marketing sem o seu consentimento explícito. Recolhemos apenas os dados estritamente necessários para prestar os nossos serviços.
+          </div>
+
+          <div class="legal-section">
+            <p>A presente Política de Privacidade é regida pela <strong>Lei n.º 22/11, de 17 de Junho</strong> — Lei de Proteção de Dados Pessoais da República de Angola — e demais legislação aplicável, incluindo a Lei n.º 23/11, de 20 de Junho, relativa às Comunicações Eletrónicas e Serviços da Sociedade da Informação. A conformidade da FlySafe com estas leis é supervisionada pela Agência de Proteção de Dados (APD) de Angola.</p>
+          </div>
+
+          <div class="legal-section" id="recolha">
+            <h2><span class="num">1</span> Informações que Recolhemos</h2>
+            <p>Para processar as suas reservas e prestar os nossos serviços, recolhemos os seguintes dados:</p>
+            <ul>
+              <li>Nome completo e dados do passaporte ou bilhete de identidade</li>
+              <li>Informações de contacto (endereço de e-mail e número de telefone)</li>
+              <li>Dados de pagamento (processados exclusivamente através de gateways seguros certificados)</li>
+              <li>Preferências de viagem e histórico de reservas</li>
+              <li>Endereço IP e dados de navegação para fins de segurança e melhoria do serviço</li>
+            </ul>
+          </div>
+
+          <div class="legal-section" id="finalidade">
+            <h2><span class="num">2</span> Finalidade do Tratamento de Dados</h2>
+            <p>Os seus dados são utilizados exclusivamente para:</p>
+            <ul>
+              <li>Emissão de bilhetes aéreos e confirmação de reservas de hotéis</li>
+              <li>Envio de notificações sobre o estado do seu voo e alterações</li>
+              <li>Cumprimento de obrigações legais perante autoridades aeronáuticas e aduaneiras</li>
+              <li>Melhoria da experiência do utilizador no nosso portal</li>
+              <li>Comunicação de ofertas e promoções, apenas com o seu consentimento</li>
+            </ul>
+          </div>
+
+          <div class="legal-section" id="cookies">
+            <h2><span class="num">3</span> Cookies e Tecnologias de Rastreio</h2>
+            <p>Utilizamos cookies essenciais para o funcionamento do site e cookies analíticos para entender como os visitantes navegam no nosso portal. Os cookies de marketing são utilizados apenas com o seu consentimento explícito.</p>
+            <p>Em concreto, utilizamos as seguintes ferramentas de análise:</p>
+            <ul>
+              <li><strong>Google Analytics 4</strong> — análise de tráfego e comportamento de navegação, com anonimização de IP ativada</li>
+              <li><strong>Meta Pixel</strong> — medição da eficácia de campanhas publicitárias no Facebook e Instagram</li>
+            </ul>
+            <p>Estas ferramentas só são ativadas depois de o utilizador dar consentimento explícito através do banner de cookies apresentado na primeira visita ao site. Pode alterar a sua escolha a qualquer momento limpando os dados de navegação do seu navegador para este site, o que faz o banner reaparecer.</p>
+          </div>
+
+          <div class="legal-section" id="partilha">
+            <h2><span class="num">4</span> Partilha de Dados com Terceiros</h2>
+            <p>A FlySafe partilha os seus dados apenas nas seguintes situações:</p>
+            <ul>
+              <li>Com companhias aéreas e hotéis, estritamente para processar as suas reservas</li>
+              <li>Com autoridades governamentais quando exigido por lei</li>
+              <li>Com prestadores de serviços de pagamento certificados e seguros</li>
+            </ul>
+            <p>Nunca vendemos os seus dados pessoais a terceiros para fins comerciais ou de marketing.</p>
+          </div>
+
+          <div class="legal-section" id="direitos">
+            <h2><span class="num">5</span> Os Seus Direitos</h2>
+            <p>De acordo com a Lei n.º 22/11, de 17 de Junho, o titular dos dados tem os seguintes direitos:</p>
+            <ul>
+              <li>Direito de acesso aos seus dados pessoais</li>
+              <li>Direito de retificação de dados incorretos ou incompletos</li>
+              <li>Direito ao apagamento dos seus dados ("direito a ser esquecido")</li>
+              <li>Direito de oposição ao tratamento para fins de marketing</li>
+              <li>Direito à portabilidade dos seus dados</li>
+            </ul>
+            <div class="contact-legal">
+              Para exercer qualquer um destes direitos, contacte-nos através de <a href="mailto:privacidade@flysafe.ao">privacidade@flysafe.ao</a>. Respondemos em até 30 dias úteis.
+            </div>
+          </div>
+
+          <div class="legal-section" id="seguranca">
+            <h2><span class="num">6</span> Segurança dos Dados</h2>
+            <p>Implementamos medidas técnicas e organizativas rigorosas para proteger os seus dados, incluindo:</p>
+            <ul>
+              <li>Certificados SSL e encriptação de ponta a ponta (TLS 1.3)</li>
+              <li>Servidores com acesso restrito e monitorização permanente</li>
+              <li>Auditorias de segurança regulares por entidades independentes</li>
+              <li>Formação contínua da nossa equipa em proteção de dados</li>
+            </ul>
+          </div>
+
+          <div class="legal-section" id="contacto">
+            <h2><span class="num">7</span> Contacto</h2>
+            <p>Para qualquer questão relacionada com a sua privacidade ou esta política, contacte o nosso Encarregado de Proteção de Dados:</p>
+            <div class="contact-legal">
+              <strong>FlySafe — Encarregado de Proteção de Dados</strong><br>
+              E-mail: <a href="mailto:privacidade@flysafe.ao">privacidade@flysafe.ao</a><br>
+              Morada: Edifício Fartec, 2.º Andar, Luanda, Angola
+            </div>
+            <p style="margin-top:16px;">Se considerar que o tratamento dos seus dados pessoais viola a legislação aplicável, tem o direito de apresentar reclamação junto da Agência de Proteção de Dados (APD), entidade reguladora em Angola.</p>
+            <p style="margin-top:12px;">Esta Política de Privacidade complementa os nossos <a href="termos.html" style="color:var(--blue); font-weight:600;">Termos e Condições</a>, que regem a utilização geral dos nossos serviços.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="logo"><div class="logo-mark"><img src="../imagens/aviao.svg" alt="FlySafe" style="width:1em;height:1em;vertical-align:middle;filter:brightness(0) invert(1);"></div><span class="logo-text">Fly<span>Safe</span></span></div><p>A sua agência de confiança em Luanda.</p><div class="footer-social"><a href="https://facebook.com/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no Facebook"><img src="../imagens/facebook.svg" alt="Facebook" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="https://instagram.com/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no Instagram"><img src="../imagens/instagram.svg" alt="Instagram" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="https://linkedin.com/company/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no LinkedIn"><img src="../imagens/linkedin.svg" alt="LinkedIn" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="mailto:geral@flysafe.ao" class="social-btn" aria-label="Enviar e-mail à FlySafe"><img src="../imagens/email.svg" alt="Email" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a></div></div>
+        <div class="footer-col"><h2>Empresa</h2><ul><li><a href="sobre.html">Sobre Nós</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="blog.html">Blog</a></li><li><a href="testemunhos.html">Testemunhos</a></li></ul></div>
+        <div class="footer-col"><h2>Serviços</h2><ul><li><a href="servicos.html">Reserva de Voos</a></li><li><a href="servicos.html">Pacotes Turísticos</a></li><li><a href="servicos.html">Seguro de Viagem</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+        <div class="footer-col"><h2>Legal</h2><ul><li><a href="privacidade.html">Privacidade</a></li><li><a href="termos.html">Termos de Uso</a></li><li><a href="mapa-site.html">Mapa do Site</a></li><li><a href="contactos.html">Contactos</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 FlySafe Agência de Viagens — Luanda, Angola.</span><span>Feito com ✈ em Luanda</span></div>
+    </div>
+  </footer>
+
+  <script src="../js/menu.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/cookie-consent.js"></script>
+  <script src="../js/voltar-topo.js"></script>
+</body>
+</html>

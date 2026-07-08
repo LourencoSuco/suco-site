@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serviços — Voos, Pacotes Turísticos e Seguro de Viagem | FlySafe</title>
+  <meta name="description" content="Reserve voos, pacotes turísticos e seguro de viagem com a FlySafe em Luanda. Consultoria personalizada para destinos em África e no mundo.">
+  <link rel="canonical" href="https://www.flysafe.co.ao/paginas/servicos.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="../imagens/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../imagens/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../imagens/favicon-180.png">
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/dark-mode.js"></script>
+  <style>
+    .servicos-hero-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .servico-grande {
+      background: var(--bg-superficie);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .servico-grande:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+
+    .servico-header {
+      padding: 28px 30px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .servico-icon-lg {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .servico-body {
+      padding: 0 30px 30px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .servico-body p { font-size: 0.95rem; margin-bottom: 16px; }
+
+    .servico-features { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+    .servico-features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+    .servico-features li::before {
+      content: '✓';
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    /* Empurra o botão para o fundo do card, alinhando-o na mesma posição em todos os cards */
+    .servico-body .btn {
+      margin-top: auto;
+      align-self: flex-start;
+    }
+
+    .preco-tag {
+      display: inline-block;
+      background: rgba(0,87,184,0.1);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border-radius: 30px;
+      border: 1px solid rgba(0,87,184,0.3);
+      margin-top: 12px;
+    }
+
+    /* Processo */
+    .processo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+
+    .processo-grid::before {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: var(--gray-lt);
+      z-index: 0;
+    }
+
+    .passo {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .passo-num {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--fonte-titulo);
+      font-size: 1.4rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      border: 3px solid var(--off-white);
+    }
+
+    .passo h3 { margin-bottom: 8px; font-size: 1rem; }
+    .passo p { font-size: 0.88rem; }
+
+    /* Preços */
+    .planos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .plano-card {
+      background: var(--bg-superficie);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--gray-lt);
+      transition: var(--transition);
+      text-align: center;
+      position: relative;
+    }
+
+    .plano-card.destaque {
+      border-color: var(--gold);
+      transform: scale(1.03);
+    }
+
+    .plano-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 18px;
+      border-radius: 30px;
+    }
+
+    .plano-card h3 { color: var(--navy); margin-bottom: 8px; }
+    .plano-preco { font-family: var(--fonte-titulo); font-size: 2.8rem; font-weight: 900; color: var(--navy); margin: 16px 0 4px; }
+    .plano-preco span { font-size: 1rem; font-family: var(--fonte-corpo); color: var(--gray); }
+    .plano-desc { font-size: 0.9rem; color: var(--gray); margin-bottom: 24px; }
+
+    .plano-features { display: flex; flex-direction: column; gap: 10px; text-align: left; margin-bottom: 28px; }
+    .plano-features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+    .plano-features li::before { content: '✓'; color: var(--gold); font-weight: 700; }
+
+    @media (max-width: 1000px) {
+      .servicos-hero-grid { grid-template-columns: 1fr 1fr; }
+      .processo-grid { grid-template-columns: 1fr 1fr; }
+      .processo-grid::before { display: none; }
+      .planos-grid { grid-template-columns: 1fr; }
+      .plano-card.destaque { transform: none; }
+    }
+    @media (max-width: 600px) {
+      .servicos-hero-grid { grid-template-columns: 1fr; }
+      .processo-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="logo">
+        <div class="logo-mark"><img src="../imagens/aviao.svg" alt="FlySafe" style="width:1em;height:1em;vertical-align:middle;filter:brightness(0) invert(1);"></div>
+        <span class="logo-text">Fly<span>Safe</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Início</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="servicos.html" class="ativo">Serviços</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="blog.html">Blog</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contactos.html" class="nav-cta">Contactar</a>
+      </div>
+      <button class="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="menu-overlay"></div>
+
+  <div class="breadcrumb">
+    <div class="container breadcrumb-inner">
+      <a href="../index.html">Início</a><span>/</span><span>Serviços</span>
+    </div>
+  </div>
+
+  <section class="hero-interno">
+    <div class="container">
+      <span class="tag" style="color:var(--gold-lt); background:rgba(0,87,184,0.15); border-color:rgba(0,87,184,0.3);">O Que Oferecemos</span>
+      <h1>Os Nossos Serviços</h1>
+      <p>Soluções completas de viagem — do bilhete de avião ao seguro — tudo num só lugar com o melhor preço garantido.</p>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS DETALHADOS -->
+  <section class="secao secao-alt">
+    <div class="container">
+      <h2 class="titulo-secao">O Que Fazemos</h2>
+      <div class="linha-ouro"></div>
+      <p class="subtitulo-secao">Cada serviço é pensado para tornar a sua viagem simples, segura e inesquecível.</p>
+      <div class="servicos-hero-grid">
+
+        <div class="servico-grande">
+          <div class="servico-header">
+            <div class="servico-icon-lg" style="background:linear-gradient(135deg,#002147,#003580)"><img src="../imagens/aviao.svg" alt="Voos" style="width:3rem;height:3rem;filter:brightness(0) invert(1);"></div>
+            <div>
+              <h3>Reserva de Voos</h3>
+              <div class="preco-tag">A partir de $350</div>
+            </div>
+          </div>
+          <div class="servico-body">
+            <p>Acesso a mais de 500 companhias aéreas com emissão imediata de bilhete e confirmação por e-mail em até 2 horas.</p>
+            <ul class="servico-features">
+              <li>120+ destinos internacionais</li>
+              <li>Tarifas em tempo real</li>
+              <li>Bagagem incluída</li>
+              <li>Suporte pré e pós-voo</li>
+            </ul>
+            <a href="contactos.html" class="btn btn-navy">Reservar Agora</a>
+          </div>
+        </div>
+
+        <div class="servico-grande">
+          <div class="servico-header">
+            <div class="servico-icon-lg" style="background:linear-gradient(135deg,#0057B8,#003580)"><img src="../imagens/hotel.svg" alt="Hotel" style="width:3rem;height:3rem;filter:brightness(0) invert(1);"></div>
+            <div>
+              <h3>Pacotes Turísticos</h3>
+              <div class="preco-tag">A partir de $980</div>
+            </div>
+          </div>
+          <div class="servico-body">
+            <p>Combine voo + hotel + traslados e poupe até 30% em relação à compra separada. Pacotes personalizados para qualquer destino.</p>
+            <ul class="servico-features">
+              <li>Voo + hotel + traslado</li>
+              <li>Roteiros personalizados</li>
+              <li>Guia local disponível</li>
+              <li>Cancelamento flexível</li>
+            </ul>
+            <a href="contactos.html" class="btn btn-navy">Ver Pacotes</a>
+          </div>
+        </div>
+
+        <div class="servico-grande">
+          <div class="servico-header">
+            <div class="servico-icon-lg" style="background:linear-gradient(135deg,#002147,#0057B8)"><img src="../imagens/seguro.svg" alt="Seguro" style="width:3rem;height:3rem;filter:brightness(0) invert(1);"></div>
+            <div>
+              <h3>Seguro de Viagem</h3>
+              <div class="preco-tag">A partir de $45</div>
+            </div>
+          </div>
+          <div class="servico-body">
+            <p>Proteja-se contra imprevistos: cancelamentos, emergências médicas, perda de bagagem e muito mais.</p>
+            <ul class="servico-features">
+              <li>Cobertura médica global</li>
+              <li>Repatriamento incluído</li>
+              <li>Cancelamento por doença</li>
+              <li>Assistência 24/7</li>
+            </ul>
+            <a href="contactos.html" class="btn btn-navy">Contratar Seguro</a>
+          </div>
+        </div>
+
+        <div class="servico-grande">
+          <div class="servico-header">
+            <div class="servico-icon-lg" style="background:linear-gradient(135deg,#0057B8,#0070e0)"><img src="../imagens/documento.svg" alt="Vistos" style="width:3rem;height:3rem;filter:brightness(0) invert(1);"></div>
+            <div>
+              <h3>Assessoria de Vistos</h3>
+              <div class="preco-tag">Consulta gratuita</div>
+            </div>
+          </div>
+          <div class="servico-body">
+            <p>Orientação completa no processo de vistos, documentação e requisitos de entrada para qualquer país do mundo.</p>
+            <ul class="servico-features">
+              <li>Análise do perfil do viajante</li>
+              <li>Lista de documentos necessários</li>
+              <li>Acompanhamento do processo</li>
+              <li>Taxa de sucesso: 97%</li>
+            </ul>
+            <a href="contactos.html" class="btn btn-navy">Consultar</a>
+          </div>
+        </div>
+
+        <div class="servico-grande">
+          <div class="servico-header">
+            <div class="servico-icon-lg" style="background:linear-gradient(135deg,#003580,#1976D2)"><img src="../imagens/edificio.svg" alt="Corporativo" style="width:3rem;height:3rem;filter:brightness(0) invert(1);"></div>
+            <div>
+              <h3>Viagens Corporativas</h3>
+              <div class="preco-tag">Plano Empresarial</div>
+            </div>
+          </div>
+          <div class="servico-body">
+            <p>Gestão completa das viagens da sua empresa: reservas, relatórios de despesas e suporte prioritário dedicado.</p>
+            <ul class="servico-features">
+              <li>Portal de gestão online</li>
+              <li>Faturação centralizada</li>
+              <li>Gestor de conta dedicado</li>
+              <li>Relatórios mensais</li>
+            </ul>
+            <a href="contactos.html" class="btn btn-navy">Solicitar Proposta</a>
+          </div>
+        </div>
+
+        <div class="servico-grande">
+          <div class="servico-header">
+            <div class="servico-icon-lg" style="background:linear-gradient(135deg,#0d47a1,#4A8FE0)"><img src="../imagens/mundo.svg" alt="Mundo" style="width:3rem;height:3rem;filter:brightness(0) invert(1);"></div>
+            <div>
+              <h3>Destinos Africanos</h3>
+              <div class="preco-tag">A partir de $280</div>
+            </div>
+          </div>
+          <div class="servico-body">
+            <p>Especialistas em rotas intra-africanas. Viaje por Joanesburgo, Nairóbi, Accra, Lagos e outros destinos do continente.</p>
+            <ul class="servico-features">
+              <li>Rotas intra-africanas</li>
+              <li>Parcerias com TAAG e Ethiopian</li>
+              <li>Conhecimento local profundo</li>
+              <li>Preços locais especiais</li>
+            </ul>
+            <a href="contactos.html" class="btn btn-navy">Explorar</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="secao">
+    <div class="container">
+      <h2 class="titulo-secao">Como Funciona</h2>
+      <div class="linha-ouro"></div>
+      <p class="subtitulo-secao">Reservar com a FlySafe é simples e rápido. Siga estes 4 passos.</p>
+      <div class="processo-grid">
+        <div class="passo">
+          <div class="passo-num">1</div>
+          <h3>Contacte-nos</h3>
+          <p>Diga-nos o seu destino, datas e preferências de viagem.</p>
+        </div>
+        <div class="passo">
+          <div class="passo-num">2</div>
+          <h3>Receba Opções</h3>
+          <p>Enviamos as melhores opções de voos e hotéis dentro do seu orçamento.</p>
+        </div>
+        <div class="passo">
+          <div class="passo-num">3</div>
+          <h3>Confirme e Pague</h3>
+          <p>Escolha a opção ideal, pague com segurança e receba a confirmação.</p>
+        </div>
+        <div class="passo">
+          <div class="passo-num">4</div>
+          <h3>Viaje!</h3>
+          <p>Receba todos os documentos por e-mail e parta em paz. Estamos sempre aqui.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="logo"><div class="logo-mark"><img src="../imagens/aviao.svg" alt="FlySafe" style="width:1em;height:1em;vertical-align:middle;filter:brightness(0) invert(1);"></div><span class="logo-text">Fly<span>Safe</span></span></div><p>A sua agência de confiança em Luanda.</p><div class="footer-social"><a href="https://facebook.com/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no Facebook"><img src="../imagens/facebook.svg" alt="Facebook" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="https://instagram.com/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no Instagram"><img src="../imagens/instagram.svg" alt="Instagram" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="https://linkedin.com/company/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no LinkedIn"><img src="../imagens/linkedin.svg" alt="LinkedIn" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="mailto:geral@flysafe.ao" class="social-btn" aria-label="Enviar e-mail à FlySafe"><img src="../imagens/email.svg" alt="Email" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a></div></div>
+        <div class="footer-col"><h2>Empresa</h2><ul><li><a href="sobre.html">Sobre Nós</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="blog.html">Blog</a></li><li><a href="testemunhos.html">Testemunhos</a></li></ul></div>
+        <div class="footer-col"><h2>Serviços</h2><ul><li><a href="servicos.html">Reserva de Voos</a></li><li><a href="servicos.html">Pacotes Turísticos</a></li><li><a href="servicos.html">Seguro de Viagem</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+        <div class="footer-col"><h2>Legal</h2><ul><li><a href="privacidade.html">Privacidade</a></li><li><a href="termos.html">Termos de Uso</a></li><li><a href="mapa-site.html">Mapa do Site</a></li><li><a href="contactos.html">Contactos</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 FlySafe Agência de Viagens — Luanda, Angola.</span><span>Feito com ✈ em Luanda</span></div>
+    </div>
+  </footer>
+
+  <script src="../js/menu.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/cookie-consent.js"></script>
+  <script src="../js/voltar-topo.js"></script>
+</body>
+</html>

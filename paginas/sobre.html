@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre Nós — A FlySafe em Luanda, Angola</title>
+  <meta name="description" content="Conheça a história, a equipa e os valores da FlySafe, agência de viagens em Luanda dedicada a tornar cada viagem mais simples e segura.">
+  <link rel="canonical" href="https://www.flysafe.co.ao/paginas/sobre.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="../imagens/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../imagens/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../imagens/favicon-180.png">
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/dark-mode.js"></script>
+  <style>
+    .equipa-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .membro-card {
+      background: var(--bg-superficie);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: var(--transition);
+    }
+    .membro-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+
+    .membro-avatar {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+
+    .membro-info { padding: 24px; }
+    .membro-info h3 { margin-bottom: 4px; font-size: 1.1rem; }
+    .membro-cargo {
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .membro-info p { font-size: 0.9rem; margin-top: 10px; }
+
+    .mvv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .mvv-card {
+      background: var(--bg-superficie);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--gold);
+    }
+
+    .mvv-icon { font-size: 2.2rem; margin-bottom: 16px; }
+    .mvv-card h3 { margin-bottom: 12px; }
+
+    .historia-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .historia-visual {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      border-radius: 20px;
+      padding: 56px 40px;
+      text-align: center;
+    }
+
+    .historia-visual .emoji-big { font-size: 6rem; display: block; margin-bottom: 20px; }
+    .historia-visual p { color: rgba(255,255,255,0.75); font-size: 1rem; }
+
+    .timeline { display: flex; flex-direction: column; gap: 28px; }
+
+    .timeline-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .timeline-ano {
+      flex-shrink: 0;
+      width: 64px;
+      text-align: center;
+      font-family: var(--fonte-titulo);
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--gold);
+      padding-top: 3px;
+    }
+
+    .timeline-dot {
+      flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+      background: var(--gold);
+      border-radius: 50%;
+      margin-top: 6px;
+      position: relative;
+    }
+
+    .timeline-dot::after {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 40px;
+      background: var(--gray-lt);
+    }
+
+    .timeline-item:last-child .timeline-dot::after { display: none; }
+
+    .timeline-content h3 { margin-bottom: 4px; font-size: 1rem; }
+    .timeline-content p { font-size: 0.9rem; }
+
+    .parceiros { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+    .parceiro-badge {
+      background: var(--bg-superficie);
+      border: 1px solid var(--gray-lt);
+      border-radius: 12px;
+      padding: 18px 32px;
+      font-weight: 600;
+      color: var(--navy);
+      box-shadow: var(--shadow);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+    .parceiro-badge:hover { border-color: var(--gold); color: var(--gold); }
+
+    @media (max-width: 900px) {
+      .equipa-grid, .mvv-grid { grid-template-columns: 1fr 1fr; }
+      .historia-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .equipa-grid, .mvv-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="logo">
+        <div class="logo-mark"><img src="../imagens/aviao.svg" alt="FlySafe" style="width:1em;height:1em;vertical-align:middle;filter:brightness(0) invert(1);"></div>
+        <span class="logo-text">Fly<span>Safe</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Início</a>
+        <a href="sobre.html" class="ativo">Sobre Nós</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="blog.html">Blog</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contactos.html" class="nav-cta">Contactar</a>
+      </div>
+      <button class="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="menu-overlay"></div>
+
+  <div class="breadcrumb">
+    <div class="container breadcrumb-inner">
+      <a href="../index.html">Início</a>
+      <span>/</span>
+      <span>Sobre Nós</span>
+    </div>
+  </div>
+
+  <section class="hero-interno">
+    <div class="container">
+      <span class="tag" style="color:var(--gold-lt); background:rgba(0,87,184,0.15); border-color:rgba(0,87,184,0.3);">A Nossa Empresa</span>
+      <h1>Quem Somos</h1>
+      <p>Desde 2018 em Luanda, tornámos o sonho de viajar uma realidade acessível para milhares de angolanos.</p>
+    </div>
+  </section>
+
+  <!-- HISTÓRIA -->
+  <section class="secao secao-alt">
+    <div class="container">
+      <div class="historia-grid">
+        <div class="historia-visual">
+          <img src="../imagens/america.jpg" alt="FlySafe Angola" style="width:100%;height:180px;object-fit:cover;border-radius:12px;display:block;margin-bottom:20px;">
+          <p>Nascemos em Luanda com uma missão clara: democratizar o acesso às viagens aéreas em Angola.</p>
+        </div>
+        <div>
+          <span class="tag">A Nossa Jornada</span>
+          <h2 style="margin: 14px 0 28px;">Uma História de Crescimento</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-ano">2018</div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <h3>Fundação da FlySafe</h3>
+                <p>Abrimos as portas no Edifício Fartec, Luanda, com uma equipa de 5 pessoas.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-ano">2020</div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <h3>Plataforma Digital</h3>
+                <p>Lançámos o portal online, permitindo reservas 24 horas por dia.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-ano">2022</div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <h3>5.000 Clientes</h3>
+                <p>Atingimos a marca de cinco mil clientes satisfeitos e expandimos a equipa.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-ano">2026</div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <h3>Líderes em Angola</h3>
+                <p>Hoje somos a agência de viagens mais bem avaliada de Luanda com 120+ destinos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSÃO, VISÃO, VALORES -->
+  <section class="secao">
+    <div class="container">
+      <h2 class="titulo-secao">Missão, Visão & Valores</h2>
+      <div class="linha-ouro"></div>
+      <p class="subtitulo-secao">Os pilares que guiam cada decisão da FlySafe.</p>
+      <div class="mvv-grid">
+        <div class="mvv-card">
+          <div class="mvv-icon"><img src="../imagens/localizacao.svg" alt="Missão" style="width:2.2rem;height:2.2rem;"></div>
+          <h3>Missão</h3>
+          <p>Proporcionar experiências de viagem práticas, seguras e acessíveis através de um serviço humano e tecnológico de excelência, tornando o mundo mais próximo de cada angolano.</p>
+        </div>
+        <div class="mvv-card">
+          <div class="mvv-icon"><img src="../imagens/mundo.svg" alt="Visão" style="width:2.2rem;height:2.2rem;"></div>
+          <h3>Visão</h3>
+          <p>Ser a agência de viagens de referência em Angola, reconhecida pela inovação, qualidade e pelo impacto positivo que criamos na vida das pessoas.</p>
+        </div>
+        <div class="mvv-card">
+          <div class="mvv-icon"><img src="../imagens/estrela.svg" alt="Valores" style="width:2.2rem;height:2.2rem;"></div>
+          <h3>Valores</h3>
+          <ul class="lista-check" style="margin-top: 10px;">
+            <li>Confiança e Transparência</li>
+            <li>Inovação Contínua</li>
+            <li>Excelência no Serviço</li>
+            <li>Responsabilidade Social</li>
+            <li>Acessibilidade para Todos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPA -->
+  <section class="secao secao-alt" id="equipa">
+    <div class="container">
+      <span class="tag" style="display:block; text-align:center;">As Pessoas</span>
+      <h2 class="titulo-secao">A Nossa Equipa</h2>
+      <div class="linha-ouro"></div>
+      <p class="subtitulo-secao">Profissionais apaixonados por viagens que trabalham todos os dias para superar as suas expectativas.</p>
+      <div class="equipa-grid">
+        <div class="membro-card">
+          <div class="membro-avatar" style="background:linear-gradient(135deg,#002147,#003580);padding:0;"><img src="../imagens/user2.jpg" alt="Alda Costa" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div class="membro-info">
+            <h3>Alda Costa</h3>
+            <div class="membro-cargo">Diretora Geral</div>
+            <p>15 anos de experiência no setor de aviação e turismo em Angola e Portugal.</p>
+          </div>
+        </div>
+        <div class="membro-card">
+          <div class="membro-avatar" style="background:linear-gradient(135deg,#0057B8,#0070e0);padding:0;"><img src="../imagens/user3.jpg" alt="Fernanda Silva" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div class="membro-info">
+            <h3>Fernanda Silva</h3>
+            <div class="membro-cargo">Diretora Comercial</div>
+            <p>Especialista em negociação com companhias aéreas e gestão de parcerias estratégicas.</p>
+          </div>
+        </div>
+        <div class="membro-card">
+          <div class="membro-avatar" style="background:linear-gradient(135deg,#0057B8,#003580);padding:0;"><img src="../imagens/user.jpg" alt="Carlos Lopes" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div class="membro-info">
+            <h3>Carlos Lopes</h3>
+            <div class="membro-cargo">Diretor de Tecnologia</div>
+            <p>Responsável pela plataforma digital e pela transformação tecnológica da FlySafe.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCEIROS -->
+  <section class="secao">
+    <div class="container">
+      <h2 class="titulo-secao">Os Nossos Parceiros</h2>
+      <div class="linha-ouro"></div>
+      <p class="subtitulo-secao" style="margin-bottom:40px;">Trabalhamos com as melhores companhias aéreas e cadeias hoteleiras do mundo.</p>
+      <div class="parceiros">
+        <div class="parceiro-badge"><img src="../imagens/aviao.svg" alt="" style="width:1rem;height:1rem;vertical-align:middle;margin-right:6px;"> TAAG Angola</div>
+        <div class="parceiro-badge"><img src="../imagens/aviao.svg" alt="" style="width:1rem;height:1rem;vertical-align:middle;margin-right:6px;"> TAP Air Portugal</div>
+        <div class="parceiro-badge"><img src="../imagens/aviao.svg" alt="" style="width:1rem;height:1rem;vertical-align:middle;margin-right:6px;"> Ethiopian Airlines</div>
+        <div class="parceiro-badge"><img src="../imagens/aviao.svg" alt="" style="width:1rem;height:1rem;vertical-align:middle;margin-right:6px;"> Emirates</div>
+        <div class="parceiro-badge"><img src="../imagens/hotel.svg" alt="" style="width:1rem;height:1rem;vertical-align:middle;margin-right:4px;"> Marriott Hotels</div>
+        <div class="parceiro-badge"><img src="../imagens/hotel.svg" alt="" style="width:1rem;height:1rem;vertical-align:middle;margin-right:4px;"> Radisson Blu</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><div class="logo-mark"><img src="../imagens/aviao.svg" alt="FlySafe" style="width:1em;height:1em;vertical-align:middle;filter:brightness(0) invert(1);"></div><span class="logo-text">Fly<span>Safe</span></span></div>
+          <p>A sua agência de confiança em Luanda.</p>
+          <div class="footer-social"><a href="https://facebook.com/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no Facebook"><img src="../imagens/facebook.svg" alt="Facebook" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="https://instagram.com/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no Instagram"><img src="../imagens/instagram.svg" alt="Instagram" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="https://linkedin.com/company/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no LinkedIn"><img src="../imagens/linkedin.svg" alt="LinkedIn" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="mailto:geral@flysafe.ao" class="social-btn" aria-label="Enviar e-mail à FlySafe"><img src="../imagens/email.svg" alt="Email" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a></div>
+        </div>
+        <div class="footer-col"><h2>Empresa</h2><ul><li><a href="sobre.html">Sobre Nós</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="blog.html">Blog</a></li><li><a href="testemunhos.html">Testemunhos</a></li></ul></div>
+        <div class="footer-col"><h2>Serviços</h2><ul><li><a href="servicos.html">Reserva de Voos</a></li><li><a href="servicos.html">Pacotes Turísticos</a></li><li><a href="servicos.html">Seguro de Viagem</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+        <div class="footer-col"><h2>Legal</h2><ul><li><a href="privacidade.html">Privacidade</a></li><li><a href="termos.html">Termos de Uso</a></li><li><a href="mapa-site.html">Mapa do Site</a></li><li><a href="contactos.html">Contactos</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 FlySafe Agência de Viagens — Luanda, Angola.</span><span>Feito com ✈ em Luanda</span></div>
+    </div>
+  </footer>
+
+  <script src="../js/menu.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/cookie-consent.js"></script>
+  <script src="../js/voltar-topo.js"></script>
+</body>
+</html>

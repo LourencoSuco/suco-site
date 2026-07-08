@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testemunhos de Clientes — O Que Dizem Sobre a FlySafe</title>
+  <meta name="description" content="Veja o que os clientes da FlySafe em Luanda dizem sobre as suas viagens, reservas de voos e pacotes turísticos.">
+  <link rel="canonical" href="https://www.flysafe.co.ao/paginas/testemunhos.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="../imagens/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../imagens/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../imagens/favicon-180.png">
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/dark-mode.js"></script>
+  <style>
+    .stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 2px; }
+
+    .testemunhos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .testemunho-card {
+      background: var(--bg-superficie);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--gray-lt);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .testemunho-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+    .quote-mark {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      font-family: var(--fonte-titulo);
+      font-size: 4rem;
+      color: var(--gold);
+      opacity: 0.25;
+      line-height: 1;
+    }
+
+    .testemunho-texto {
+      font-style: italic;
+      color: var(--dark);
+      font-size: 0.97rem;
+      line-height: 1.7;
+      margin: 16px 0 24px;
+    }
+
+    .testemunho-autor {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--gray-lt);
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .autor-nome { font-weight: 700; color: var(--navy); font-size: 0.95rem; }
+    .autor-detalhe { color: var(--gray); font-size: 0.82rem; margin-top: 2px; }
+
+    .testemunho-destaque {
+      background: linear-gradient(135deg, var(--navy), #003580);
+      border-radius: 20px;
+      padding: 56px;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .testemunho-destaque blockquote {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      color: var(--white);
+      font-style: italic;
+      line-height: 1.5;
+      max-width: 700px;
+      margin: 20px auto 24px;
+    }
+
+    .testemunho-destaque cite {
+      color: var(--gold);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .rating-strip {
+      background: var(--gold);
+      padding: 40px 0;
+    }
+
+    .rating-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .rating-item { text-align: center; }
+    .rating-item .num {
+      font-family: var(--fonte-titulo);
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--navy);
+    }
+    .rating-item p { color: rgba(0,33,71,0.75); font-size: 0.9rem; font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .testemunhos-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .testemunhos-grid { grid-template-columns: 1fr; }
+      .testemunho-destaque { padding: 36px 24px; }
+      .rating-inner { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="logo">
+        <div class="logo-mark"><img src="../imagens/aviao.svg" alt="FlySafe" style="width:1em;height:1em;vertical-align:middle;filter:brightness(0) invert(1);"></div>
+        <span class="logo-text">Fly<span>Safe</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Início</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="blog.html">Blog</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contactos.html" class="nav-cta">Contactar</a>
+      </div>
+      <button class="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="menu-overlay"></div>
+
+  <div class="breadcrumb">
+    <div class="container breadcrumb-inner">
+      <a href="../index.html">Início</a><span>/</span><span>Testemunhos</span>
+    </div>
+  </div>
+
+  <section class="hero-interno">
+    <div class="container">
+      <span class="tag" style="color:var(--gold-lt); background:rgba(0,87,184,0.15); border-color:rgba(0,87,184,0.3);">O Que Dizem</span>
+      <h1>Histórias Reais de Viajantes</h1>
+      <p>Mais de 5.000 clientes já confiaram na FlySafe para as suas aventuras. Veja o que dizem sobre nós.</p>
+    </div>
+  </section>
+
+  <!-- RATING STRIP -->
+  <section class="rating-strip">
+    <div class="container rating-inner">
+      <div class="rating-item"><div class="num">4.9</div><div class="stars" style="display:flex;gap:3px;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"></div><p>Avaliação Média</p></div>
+      <div class="rating-item"><div class="num">5.2K</div><p>Avaliações recebidas</p></div>
+      <div class="rating-item"><div class="num">98%</div><p>Recomendariam a amigos</p></div>
+      <div class="rating-item"><div class="num">96%</div><p>Voltariam a reservar</p></div>
+    </div>
+  </section>
+
+  <!-- DESTAQUE -->
+  <section class="secao">
+    <div class="container">
+      <div class="testemunho-destaque">
+        <div style="display:flex;justify-content:center;margin-bottom:20px;"><div style="width:80px;height:80px;border-radius:50%;overflow:hidden;border:3px solid #0057B8;"><img src="../imagens/esperanca.jpg" alt="Esperança Baptista" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div><div class="stars" style="font-size:1.4rem;display:flex;gap:4px;justify-content:center;"><img src="../imagens/estrela.svg" alt="★" style="width:1.4rem;height:1.4rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1.4rem;height:1.4rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1.4rem;height:1.4rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1.4rem;height:1.4rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1.4rem;height:1.4rem;"></div>
+        <blockquote>"A FlySafe transformou completamente a forma como a minha família viaja. O atendimento é verdadeiramente excecional — sentiram-se como se fossem a única família no mundo para eles. Preços honestos, transparência total e suporte real quando mais precisámos."</blockquote>
+        <cite>— Esperança Baptista · Engenheira, Luanda · Cliente desde 2021</cite>
+      </div>
+
+      <div class="testemunhos-grid" data-carrossel>
+
+        <div class="testemunho-card">
+          <div class="stars" style="display:flex;gap:3px;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"></div>
+          <div class="quote-mark">"</div>
+          <p class="testemunho-texto">Viajei pela primeira vez para a Europa e a FlySafe tratou de absolutamente tudo. Voo, hotel, seguro e até me ajudaram com o processo de visto. Recomendo sem hesitar!</p>
+          <div class="testemunho-autor">
+            <div class="avatar" style="padding:0;overflow:hidden;"><img src="../imagens/manuel.jpg" alt="Manuel Cardoso" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+            <div>
+              <div class="autor-nome">Manuel Cardoso</div>
+              <div class="autor-detalhe">Empresário · Lisboa, 2025</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testemunho-card">
+          <div class="stars" style="display:flex;gap:3px;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"></div>
+          <div class="quote-mark">"</div>
+          <p class="testemunho-texto">Precisei cancelar uma viagem de última hora por motivos de saúde. A equipa da FlySafe resolveu tudo sem stress e recuperei quase todo o valor. Isso é profissionalismo!</p>
+          <div class="testemunho-autor">
+            <div class="avatar" style="padding:0;overflow:hidden;"><img src="../imagens/avatar-generico.svg" alt="Catarina Neto" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+            <div>
+              <div class="autor-nome">Catarina Neto</div>
+              <div class="autor-detalhe">Médica · Dubai cancelado, 2024</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testemunho-card">
+          <div class="stars" style="display:flex;gap:3px;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"></div>
+          <div class="quote-mark">"</div>
+          <p class="testemunho-texto">Uso a FlySafe para todas as viagens corporativas da minha empresa. O portal de gestão é excelente e os preços são muito competitivos. Já somos clientes há 3 anos.</p>
+          <div class="testemunho-autor">
+            <div class="avatar" style="padding:0;overflow:hidden;"><img src="../imagens/joao.jpg" alt="João Monteiro" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+            <div>
+              <div class="autor-nome">João Monteiro</div>
+              <div class="autor-detalhe">Diretor Financeiro · Luanda</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testemunho-card">
+          <div class="stars" style="display:flex;gap:3px;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"></div>
+          <div class="quote-mark">"</div>
+          <p class="testemunho-texto">Viagem de lua de mel para o Dubai. Tudo perfeito do início ao fim. Hotel incrível, voo tranquilo e quando chegámos já havia uma surpresa no quarto. Obrigada FlySafe!</p>
+          <div class="testemunho-autor">
+            <div class="avatar" style="padding:0;overflow:hidden;"><img src="../imagens/ana.jpg" alt="Ana Santos" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+            <div>
+              <div class="autor-nome">Ana & Pedro Santos</div>
+              <div class="autor-detalhe">Lua de mel · Dubai, 2025</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testemunho-card">
+          <div class="stars" style="display:flex;gap:3px;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="☆" style="width:1rem;height:1rem;opacity:0.25;"></div>
+          <div class="quote-mark">"</div>
+          <p class="testemunho-texto">Fui a Cape Town pela primeira vez e a FlySafe recomendou os melhores sítios para visitar. O pacote foi excelente e o preço superou as minhas expectativas.</p>
+          <div class="testemunho-autor">
+            <div class="avatar" style="padding:0;overflow:hidden;"><img src="../imagens/ines.jpg" alt="Inês Ferreira" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+            <div>
+              <div class="autor-nome">Inês Ferreira</div>
+              <div class="autor-detalhe">Estudante · Cape Town, 2024</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testemunho-card">
+          <div class="stars" style="display:flex;gap:3px;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"><img src="../imagens/estrela.svg" alt="★" style="width:1rem;height:1rem;"></div>
+          <div class="quote-mark">"</div>
+          <p class="testemunho-texto">Viajei com a minha família de 6 pessoas para o Brasil. Coordenar 6 bilhetes, 3 quartos de hotel e os vistos seria impossível sem o apoio da equipa da FlySafe. São incríveis!</p>
+          <div class="testemunho-autor">
+            <div class="avatar" style="padding:0;overflow:hidden;"><img src="../imagens/familia.jpg" alt="Família Rodrigues" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+            <div>
+              <div class="autor-nome">Família Rodrigues</div>
+              <div class="autor-detalhe">São Paulo, Brasil · 2025</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="secao secao-alt" style="text-align:center;">
+    <div class="container">
+      <h2 style="margin-bottom:16px;">Seja o Próximo a Partilhar a Sua História</h2>
+      <p style="max-width:500px; margin:0 auto 32px;">Junte-se a milhares de viajantes satisfeitos. A sua aventura começa com uma mensagem.</p>
+      <a href="contactos.html" class="btn btn-navy">Contactar Agora</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="logo"><div class="logo-mark"><img src="../imagens/aviao.svg" alt="FlySafe" style="width:1em;height:1em;vertical-align:middle;filter:brightness(0) invert(1);"></div><span class="logo-text">Fly<span>Safe</span></span></div><p>A sua agência de confiança em Luanda.</p><div class="footer-social"><a href="https://facebook.com/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no Facebook"><img src="../imagens/facebook.svg" alt="Facebook" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="https://instagram.com/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no Instagram"><img src="../imagens/instagram.svg" alt="Instagram" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="https://linkedin.com/company/flysafeangola" target="_blank" rel="noopener" class="social-btn" aria-label="FlySafe no LinkedIn"><img src="../imagens/linkedin.svg" alt="LinkedIn" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a><a href="mailto:geral@flysafe.ao" class="social-btn" aria-label="Enviar e-mail à FlySafe"><img src="../imagens/email.svg" alt="Email" style="width:1.1rem;height:1.1rem;filter:brightness(0) invert(1);vertical-align:middle;"></a></div></div>
+        <div class="footer-col"><h2>Empresa</h2><ul><li><a href="sobre.html">Sobre Nós</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="blog.html">Blog</a></li><li><a href="testemunhos.html">Testemunhos</a></li></ul></div>
+        <div class="footer-col"><h2>Serviços</h2><ul><li><a href="servicos.html">Reserva de Voos</a></li><li><a href="servicos.html">Pacotes Turísticos</a></li><li><a href="servicos.html">Seguro de Viagem</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+        <div class="footer-col"><h2>Legal</h2><ul><li><a href="privacidade.html">Privacidade</a></li><li><a href="termos.html">Termos de Uso</a></li><li><a href="mapa-site.html">Mapa do Site</a></li><li><a href="contactos.html">Contactos</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 FlySafe Agência de Viagens — Luanda, Angola.</span><span>Feito com ✈ em Luanda</span></div>
+    </div>
+  </footer>
+
+  <script src="../js/menu.js"></script>
+  <script src="../js/carrossel.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/cookie-consent.js"></script>
+  <script src="../js/voltar-topo.js"></script>
+</body>
+</html>
